@@ -35,7 +35,7 @@ Under a supervisor, a plain exit is often a restart. After the lockout failure, 
 
 Kubernetes has the same structure. Its termination docs set the default grace period at 30 seconds, after which the container is force-killed ([Kubernetes docs, 2026](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/)). Cleanup you haven't finished by then is lost. The replacement pod can then redo work the old one had already done, which I cover in [AI Agent Repeats Actions After a Kubernetes Pod Restart](https://www.robatdasorvi.com/chapters/ai-agents/ai-agent-repeats-actions-after-a-kubernetes-pod-restart).
 
-The usual counter is to call `os._exit(0)` in the handler. The process does exit. It also skips `finally` blocks, unflushed writes, and tool calls in flight, and a `KeepAlive` supervisor brings it straight back. For a routine deploy, a restart is what you want. For a safety stop, record the reason in a sentinel file and have the agent check for it before doing any work.
+The usual counter is to call `os._exit(0)` in the handler. The process does exit. It also skips `finally` blocks, unflushed writes, and tool calls in flight, and a `KeepAlive` supervisor brings it straight back. For a routine deploy, a restart is what you want. For a safety stop, record the reason in a sentinel file and have the agent check for it before doing any work. Put that file somewhere that survives the restart. Under launchd, a normal path on the local disk is enough. In Kubernetes, a container's own filesystem is lost when the container restarts or the pod is replaced, so use a persistent volume or an external store such as a database row.
 
 ## How Do I Cancel a Tool Call Safely?
 
@@ -82,7 +82,7 @@ The asyncio task docs say `CancelledError` is raised in the task at the next opp
 | Container takes 10 s to stop, then dies | Shell is PID 1 and never forwards SIGTERM | Start Python with `exec python agent.py` and install a SIGTERM handler. `docker run --init` ([docs](https://docs.docker.com/reference/cli/docker/container/run/)) forwards the signal only to its direct child, so it does not replace `exec` when a shell wraps Python |
 | Task "cancelled" but tool keeps running | Bare `except:` or `except BaseException` swallows the cancel | Re-raise; use `uncancel()` only if you suppress on purpose |
 | Child processes survive the agent | Cancel never reaches `subprocess` | Kill the child in `except CancelledError` |
-| Restart loop after shutdown | Supervisor restarts on plain exit | For a safety stop, write a sentinel file, check it at startup, and refuse to run until a human clears it |
+| Restart loop after shutdown | Supervisor restarts on plain exit | For a safety stop, write a sentinel to storage that outlives the container, check it at startup, and refuse to run until a human clears it |
 
 Yelp documented the container version of this problem in 2016 and wrote dumb-init to forward signals to the child process ([Yelp, 2016](https://engineeringblog.yelp.com/2016/01/dumb-init-an-init-for-docker.html)). The fix is the same one you need inside the process: the signal has to reach the code doing the work.
 
