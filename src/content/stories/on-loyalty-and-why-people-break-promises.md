@@ -119,3 +119,18 @@ Royce had one more idea I keep thinking about. He said the highest form of loyal
 I'm still upset. Understanding something doesn't make the feeling go away. But I understand it better than I did this morning.
 
 Animals don't break promises because they can't make them. We can. That is both the burden and the gift. Today I was on the wrong side of someone else's promise. Tomorrow I'd like to be someone whose promises are safe to believe.
+
+---
+
+## Sources
+
+- [Josiah Royce, *The Philosophy of Loyalty* (1908)](https://archive.org/details/philosophyloyal00roycuoft)
+- [Aristotle, *Nicomachean Ethics*, Book VIII (trans. W. D. Ross)](https://classics.mit.edu/Aristotle/nicomachaen.8.viii.html)
+- [Nagasawa et al., "Oxytocin-gaze positive loop and the coevolution of human-dog bonds," *Science* (2015)](https://www.science.org/doi/10.1126/science.1261022)
+- [Gerald Wilkinson, "Reciprocal food sharing in the vampire bat," *Nature* (1984)](https://doi.org/10.1038/308181a0)
+- [Griffith, Owens and Thuman, "Extra pair paternity in birds: a review of interspecific variation and adaptive function," *Molecular Ecology* (2002)](https://doi.org/10.1046/j.1365-294X.2002.01613.x)
+- [Friedrich Nietzsche, *On the Genealogy of Morals*, Second Essay (1887)](https://standardebooks.org/ebooks/friedrich-nietzsche/the-genealogy-of-morals/horace-b-samuel/text/chapter-2)
+- [Ersner-Hershfield, Wimmer and Knutson, "Saving for the future self: Neural measures of future self-continuity predict temporal discounting" (2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2656877/)
+- [Buehler, Griffin and Ross, "Exploring the 'planning fallacy'," *Journal of Personality and Social Psychology* (1994)](https://doi.org/10.1037/0022-3514.67.3.366)
+- [Bandura et al., "Mechanisms of moral disengagement in the exercise of moral agency," *Journal of Personality and Social Psychology* (1996)](https://doi.org/10.1037/0022-3514.71.2.364)
+- [Immanuel Kant, *Groundwork of the Metaphysics of Morals* (1785), the false-promise example](https://myweb.ecu.edu/mccartyr/GW/lyingpromise.asp)
