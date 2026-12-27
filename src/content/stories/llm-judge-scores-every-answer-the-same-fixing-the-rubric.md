@@ -33,7 +33,7 @@ Feuer et al. (2025) found that judges' overall verdicts were largely unexplained
 
 The second-order cost is that the gate stops filtering, and the team starts optimizing noise.
 
-Say the pipeline passes anything scoring 4 or higher. If 90 percent of answers land at 4 or 5, the gate passes nearly everything and stops deciding anything. The pass rate sits high, someone reads that as success, and then the prompt or the best-of-n selection gets tuned against a score with almost no range. Each change looks like an improvement, but it's moving a number that barely moves.
+Say the pipeline passes anything scoring 4 or higher. If 90 percent of answers land at 4 or 5, the gate passes nearly everything and [stops deciding anything](/chapters/ai-automation/llm-review-gate-rejected-125-drafts-in-a-row-silently). The pass rate sits high, someone reads that as success, and then the prompt or the best-of-n selection gets tuned against a score with almost no range. Each change looks like an improvement, but it's moving a number that barely moves.
 
 From there the loop rewards whatever moves the number, not the quality the rubric was supposed to measure. A judge that can't tell two answers apart will choose between them on length, formatting, or phrasing, because those are the features it can see.
 

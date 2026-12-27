@@ -98,7 +98,7 @@ Validate `call.input` before the function runs. The [Pydantic vs Zod essay](http
 
 ## What happens when the tool call gets cut off?
 
-If `stop_reason` is `max_tokens`, treat the turn as incomplete and retry with a higher `max_tokens`. The last block may be an incomplete `tool_use`, but don't rely on seeing one. [Anthropic's stop-reasons guide](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) says that on models later than Claude 5.5, without streaming, a cut-off strict tool call is left out of the response, so it advises retrying after any `max_tokens` stop. That is why the handler above raises before it runs anything. Make the failure loud and retry it.
+If `stop_reason` is `max_tokens`, treat the turn as incomplete and retry with a higher `max_tokens`. The last block may be an incomplete `tool_use`, but don't rely on seeing one. [Anthropic's stop-reasons guide](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) says that on models later than Claude 5.5, without streaming, a [cut-off strict tool call](/chapters/ai-automation/claude-5-6-structured-output-fails-but-returns-success) is left out of the response, so it advises retrying after any `max_tokens` stop. That is why the handler above raises before it runs anything. Make the failure loud and retry it.
 
 ## Keep the text and send the failure back to the model
 

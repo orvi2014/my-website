@@ -63,7 +63,7 @@ The same paper offers a deflating fix. Lightweight TF-IDF detectors, bag-of-word
 
 ## How do you detect silent LLM agent failures?
 
-Assertions against environment state the agent never touches, plus outcome heartbeats measured in units you actually care about. Not "did the run complete" but "is the number that justified building this thing still moving."
+Assertions against environment state the agent never touches, plus [outcome heartbeats measured in units you actually care about](/chapters/ai-automation/llm-review-gate-rejected-125-drafts-in-a-row-silently). Not "did the run complete" but "is the number that justified building this thing still moving."
 
 What I run on every agent lane now:
 

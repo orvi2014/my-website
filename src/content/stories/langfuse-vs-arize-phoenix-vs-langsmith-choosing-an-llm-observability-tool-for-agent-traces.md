@@ -25,7 +25,7 @@ LangChain's State of Agent Engineering survey (2025) found that 89% of organizat
 
 Switching is worth it only if your current traces can't answer a question you already ask. If you can search for failing runs, replay a tool call, and see token cost per run, switching gets you a migration, not a new capability.
 
-I ran an approval-gated X growth agent where every post, reply, follow and like went through a Telegram approval I pressed by hand. Its logs said things were working for weeks at a time, and they were wrong in ways no dashboard flagged:
+I ran an approval-gated X growth agent where every post, reply, follow and like went through a Telegram approval I pressed by hand. Its logs said things were working for weeks at a time, and they were [wrong in ways no dashboard flagged](/chapters/ai-automation/llm-review-gate-rejected-125-drafts-in-a-row-silently):
 
 - For about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of the bot's daily comment attempts. Every run logged success. Nothing raised an error. For further reading on silent failures, see [Agent Rule Conflicts: Why AI Pipelines Fail Silently](https://www.robatdasorvi.com/chapters/ai-automation/agent-rule-wars).
 - The Telegram Skip button silently did nothing for months. Every skipped item got counted as a timeout, so the approval statistics were wrong.
