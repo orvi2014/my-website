@@ -64,7 +64,7 @@ A genson-style merge produces:
 
 ## Should mixed types become a union or an error?
 
-A union should be an alert, not a fix. When the same key holds an integer in some responses and a string in others, merging them into one type list gives you a schema that validates both futures.
+A union should be an alert, not a fix. When [the same key holds](/chapters/building/api-returns-an-object-instead-of-a-one-item-array) an integer in some responses and a string in others, merging them into one type list gives you a schema that validates both futures.
 
 Consider three responses from the same endpoint:
 

@@ -15,7 +15,7 @@ For AI agent permission delegation, choose Biscuit over Macaroons when services 
 
 An agent needs offline attenuation when it has to hand a narrower permission to a subagent or tool without calling the system that issued the original grant. Attenuation only removes rights. The holder can never add them.
 
-Delegation in agent systems is a chain. An orchestrator starts a researcher, the researcher calls a search tool, and that tool might call a paid enrichment API. Each hop should hold less authority than the hop that created it. In a typical user-facing OAuth flow, a person approves the grant on a consent screen. In an agent chain, delegation can happen at every hop with no person present.
+Delegation in agent systems is a chain. An orchestrator starts a researcher, the researcher calls a search tool, and that tool might call a paid enrichment API. Each hop should hold less authority than the hop that created it. In a typical user-facing OAuth flow, a person [approves the grant on a consent screen](/chapters/ai-agents/ai-agent-oauth-consent-phishing-blocking-rogue-app-grants). In an agent chain, delegation can happen at every hop with no person present.
 
 The Biscuit specification says a token's holder can at any time create a new token by adding a block with more checks, and cannot remove existing blocks without invalidating the signature ([Biscuit specification](https://doc.biscuitsec.org/reference/specifications)). For the broader scoping argument, see [Least Privilege for AI Agents: Scoping Tools, Keys and Filesystems](https://www.robatdasorvi.com/chapters/ai-agents/least-privilege-for-ai-agents-scoping-tools-keys-and-filesystems-in-practice).
 
@@ -71,7 +71,7 @@ Replit's July 2025 incident teaches the same lesson one layer up. SaaStr founder
 
 Agent permission failures hide in the path that reads a check's result, and in the inventory of who holds which credentials. Neither is glamorous, and both are where the damage piles up.
 
-The 2026 SANS Identity Threats & Defences Survey found, as reported by ITPro, that 74% of organizations surveyed are deploying AI systems that need credentials and access permissions to operate autonomously, and that 92% of those surveyed fail to rotate machine credentials on a 90-day cycle ([ITPro](https://www.itpro.com/uk/security/agent-identity-governance-cant-keeping-up-with-adoption-rates-and-its-creating-a-security-nightmare)). Before choosing a format, list which agents hold which tokens, who issued them and when they expire.
+The 2026 SANS Identity Threats & Defences Survey found, as reported by ITPro, that 74% of organizations surveyed are deploying AI systems that need credentials and access permissions to operate autonomously, and that 92% of those surveyed fail to [rotate machine credentials](/chapters/ai-agents/non-human-identity-for-ai-agents-issuing-short-lived-per-run-credentials-instead-of-shared-service-accounts) on a 90-day cycle ([ITPro](https://www.itpro.com/uk/security/agent-identity-governance-cant-keeping-up-with-adoption-rates-and-its-creating-a-security-nightmare)). Before choosing a format, list which agents hold which tokens, who issued them and when they expire.
 
 Kill switches fail in the same place. If a verifier relies on a cached flag or a lease, a revoked permission keeps working until that cache or lease expires. For that failure mode, see [AI Agent Kill Switch Not Working: Cached Flags and Leases](https://www.robatdasorvi.com/chapters/ai-agents/ai-agent-kill-switch-not-working-cached-flags-and-leases).
 

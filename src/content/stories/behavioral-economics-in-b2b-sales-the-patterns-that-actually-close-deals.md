@@ -9,7 +9,7 @@ tags: ["behavioral economics", "b2b sales", "decision making", "buyer psychology
 featured: false
 ---
 
-In 2013, CEB, Google and Motista surveyed 3,000 B2B buyers across 36 brands. The finding I keep coming back to is this: *personal* value (career advancement, confidence, reduced personal risk) mattered about twice as much as business value in the decision to buy. Buyers who saw personal upside were eight times more likely to pay a premium ([Think with Google, 2013](https://www.thinkwithgoogle.com/_qs/documents/3988/promotion-emotion-b2b_articles_q5pm53H.pdf)).
+In 2013, CEB, Google and Motista surveyed 3,000 B2B buyers across 36 brands. The finding I keep coming back to is this: *personal* value (career advancement, confidence, reduced personal risk) mattered about twice as much as business value in the decision to buy. [Buyers who saw personal upside](/chapters/psychology/status-games-why-people-buy-things-they-do-not-need-and-what-that-means-for-builders) were eight times more likely to pay a premium ([Think with Google, 2013](https://www.thinkwithgoogle.com/_qs/documents/3988/promotion-emotion-b2b_articles_q5pm53H.pdf)).
 
 Which means the ROI model in your deck is the weaker of the two variables.
 
@@ -23,7 +23,7 @@ Parts of it. The annoying part is which parts.
 
 The 2014 Many Labs project ran 13 classic psychology effects across 36 independent samples, 6,344 participants total. Anchoring replicated in essentially every sample. Flag priming and currency priming, the whole "prime them with the right cue and they'll comply" genre, did not replicate at all ([Klein et al., *Social Psychology*, 2014](https://econtent.hogrefe.com/doi/10.1027/1864-9335/a000178)). Many Labs 2 repeated the exercise in 2018 on 28 effects, 15,305 participants, 36 countries, and got about half of them to hold ([Klein et al., *AMPPS*, 2018](https://journals.sagepub.com/doi/10.1177/2515245918810225)).
 
-Choice overload did worse than that. A meta-analysis of 63 conditions from 50 experiments, N = 5,036, found a mean effect size of roughly zero ([Scheibehenne, Greifeneder & Todd, *Journal of Consumer Research*, 2010](https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf)). The jam-stand study that every SaaS pricing consultant cites at you is not a reliable effect. It is an anecdote with a citation attached.
+Choice overload did worse than that. A meta-analysis of 63 conditions from 50 experiments, N = 5,036, found a mean effect size of roughly zero ([Scheibehenne, Greifeneder & Todd, *Journal of Consumer Research*, 2010](https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf)). The [jam-stand study](/chapters/psychology/cognitive-load-in-product-design-what-the-research-actually-says-vs-what-ux-gurus-claim) that every SaaS pricing consultant cites at you is not a reliable effect. It is an anecdote with a citation attached.
 
 Status quo bias held up in the least glamorous way available: administrative records. Samuelson and Zeckhauser found it in the real health-plan and retirement-fund elections of university faculty, people choosing with their own money and their own retirement on the line ([*Journal of Risk and Uncertainty*, 1988](https://link.springer.com/article/10.1007/BF00055564)).
 
@@ -81,7 +81,7 @@ Strip it down and there's one job here. Make the buyer safe from blame. The rest
 
 Here's the falsifiable part, so you can come back and tell me I was wrong.
 
-The no-decision rate isn't going to improve. I think it gets worse, and I think AI is the cause. AI SDRs and AI-assisted sequencing scale precisely the behaviors the JOLT data flags as counterproductive: more touches, more urgency, more "your discount expires Friday," more restarting the pitch. Volume-optimized outreach raises the perceived commission risk of every vendor conversation a buyer has.
+The no-decision rate isn't going to improve. I think it gets worse, and I think AI is the cause. AI SDRs and AI-assisted sequencing scale precisely the behaviors the JOLT data flags as counterproductive: more touches, more urgency, more "[your discount expires Friday](/chapters/psychology/why-scarcity-works-even-when-people-know-it-is-fake)," more restarting the pitch. Volume-optimized outreach raises the perceived commission risk of every vendor conversation a buyer has.
 
 So: through the 2027 calendar year, the share of lost B2B pipeline attributable to no decision stays inside or above the 40-60% band in every major published revenue benchmark, including Ebsta and Pavilion's annual report, which lands each January. If any of them puts no-decision losses below 30% for 2027, this piece is wrong.
 

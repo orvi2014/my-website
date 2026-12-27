@@ -40,7 +40,7 @@ The important thing about Karpathy's original framing is that it was not a criti
 
 AI-assisted coding uses the same tools and keeps the engineering. The model writes the implementation; you still own the architecture, the review, and the bug.
 
-You still make the architectural calls. You decide what the system is, how it is structured, what the boundaries are. The model writes implementations inside those decisions, fast, and you read every one of them before it becomes yours. When something breaks you debug it the way you would debug anything, by understanding it, rather than by describing the symptom to a chat window and hoping.
+You still [make the architectural calls](/chapters/ai-automation/what-do-i-call-myself-now). You decide what the system is, how it is structured, what the boundaries are. The model writes implementations inside those decisions, fast, and you read every one of them before it becomes yours. When something breaks you debug it the way you would debug anything, by understanding it, rather than by describing the symptom to a chat window and hoping.
 
 [Addy Osmani has made this point sharply](https://medium.com/@addyosmani/vibe-coding-is-not-the-same-as-ai-assisted-engineering-3f81088d5b98): the model is a very fast junior engineer and you are the tech lead. The junior writes a lot of code. The lead is still accountable for all of it. His estimate is that AI gets you about 70% of the way to working software, and the remaining 30% is still engineering judgment.
 
@@ -81,7 +81,7 @@ None of this says models write bad code. It says unreviewed code is unreviewed c
 
 ## Does AI-assisted coding actually make you faster?
 
-Measured, no, at least not for experienced developers in codebases they already know. The best available experiment found a 19% slowdown, and the developers living through it could not detect it.
+Measured, no, at least not for experienced developers in codebases they already know. The best available experiment [found a 19% slowdown](/chapters/ai-agents/what-the-new-reasoning-models-actually-changed-about-how-i-build), and the developers living through it could not detect it.
 
 [METR ran a randomized controlled trial in 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) with 16 experienced open-source developers working on repositories they knew well (averaging over 22,000 stars and a million lines of code), across 246 real tasks averaging about two hours each. Each task was randomly assigned to allow or forbid AI tools. [The full paper is on arXiv](https://arxiv.org/abs/2507.09089).
 
@@ -89,7 +89,7 @@ Developers forecast that AI would make them 24% faster. They were measured at 19
 
 The slowdown itself I would hold loosely. Sixteen participants, mature codebases they already knew well, one point in time. The perception gap is the part that has stayed with me. These people could not tell from the inside whether the tool was helping, and they were experienced developers paying attention. What it felt like and what was measured pointed in opposite directions by nearly 40 percentage points. If you cannot feel a 19% slowdown while it is happening, you cannot feel a missing review either.
 
-I recognize that gap, which is probably why it bothers me. AI-assisted work feels productive in a way that is hard to argue with while you are doing it.
+I recognize that gap, which is probably why it bothers me. [AI-assisted work feels productive](/chapters/ai-automation/a-year-of-ai-pair-programming-what-actually-changed) in a way that is hard to argue with while you are doing it.
 
 [Stack Overflow's 2025 survey of more than 49,000 developers](https://survey.stackoverflow.co/2025/ai) found the same tension from a different angle. Adoption reached 84% using or planning to use AI tools, up from 76% the year before. Trust in AI accuracy fell from 40% to 29% year over year, with 46% actively distrusting the output and only 3% reporting high trust. The most cited frustration, from 66% of respondents, is "AI solutions that are almost right, but not quite," and 45% say they lose significant time debugging AI-generated code. Adoption went up while trust went down, which is not a pattern you see in tools that are working.
 

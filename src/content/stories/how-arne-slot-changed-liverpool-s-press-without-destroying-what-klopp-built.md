@@ -31,7 +31,7 @@ The case against him goes like this: a calmer press is a softer press, and Slot 
 
 Slot did not dismantle Klopp's pressing machine. He made it cheaper to run, and Liverpool won a title on what they saved.
 
-Gegenpressing, the immediate counter-press after losing the ball, was the most visible part of Klopp's system but never the whole of it. Underneath it sat vertical compactness. If the back line and the front line stay close together, winning the ball back is a short sprint rather than a long one. Slot kept the compactness and started it lower. Lose the ball in midfield with a compact block and you can recover. Lose it with your full-backs 60 yards upfield and you concede the kind of goals that kept leaking in Klopp's last two seasons.
+Gegenpressing, [the immediate counter-press after losing the ball](/chapters/football/gegenpressing-explained-why-every-team-copies-it-and-most-get-it-wrong), was the most visible part of Klopp's system but never the whole of it. Underneath it sat vertical compactness. If the back line and the front line stay close together, winning the ball back is a short sprint rather than a long one. Slot kept the compactness and started it lower. Lose the ball in midfield with a compact block and you can recover. Lose it with your full-backs 60 yards upfield and you concede the kind of goals that kept leaking in Klopp's last two seasons.
 
 ## Why did Liverpool's press break down in 2025-26?
 

@@ -25,7 +25,7 @@ Determinism holds that every decision is the inevitable product of prior physica
 
 The debate between free will and determinism is one of the oldest in philosophy and one of the most resistant to resolution.
 
-The determinist position is this: every event in the universe, including every thought and decision a human brain produces, is the result of prior causes. The physical state of your brain at any given moment is the result of everything that came before it: your genes, your experiences, your environment, the chemistry of your last meal. Given complete information about all prior causes, your next thought could theoretically be predicted.
+The determinist position is this: [every event in the universe](/chapters/philosophy/why-does-universe-have-laws), including every thought and decision a human brain produces, is the result of prior causes. The physical state of your brain at any given moment is the result of everything that came before it: your genes, your experiences, your environment, the chemistry of your last meal. Given complete information about all prior causes, your next thought could theoretically be predicted.
 
 The compatibilist response, developed by philosophers including David Hume and, more recently, [Daniel Dennett](https://www.penguinrandomhouse.com/books/288114/freedom-evolves-by-daniel-c-dennett/), is that this does not actually threaten meaningful free will. What we mean by free will is not freedom from causation but freedom from coercion. You are free when your actions flow from your own desires, values, and reasoning, even if those desires were themselves caused by prior events.
 

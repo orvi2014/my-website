@@ -23,7 +23,7 @@ No. In fact, the opposite happens: failure rates increase sharply once systems r
 
 Recent benchmark testing found that autonomous agent frameworks achieved only about 50% task completion on representative task sets. Half of what you ask them to finish, they don't. And that's in controlled conditions. In actual enterprise deployments (real data, real stakes), the failure rates climb to 73% complete failure across 127 documented implementations (per autonomous agent failure analysis from 2025). Not partial failures. Total non-delivery.
 
-What makes this worse is *how* they fail. Not randomly. Systematically, on tasks that involve judgment calls or constraint violation. A taxonomy of failure modes in autonomous systems shows the repeating pattern: broken integrations, model drift, hallucinations standing uncorrected because no human was asked to verify. These aren't edge cases. They're the floor.
+What makes this worse is *how* they fail. Not randomly. Systematically, on tasks that involve judgment calls or constraint violation. A taxonomy of failure modes in autonomous systems shows the repeating pattern: broken integrations, model drift, [hallucinations standing uncorrected](/chapters/ai-agents/hallucination-in-production-agents-the-real-risk-profile-nobody-discusses-honestly) because no human was asked to verify. These aren't edge cases. They're the floor.
 
 The data suggests something uncomfortable: you don't get AI autonomy for free by training the model harder. You get it by making humans invisible, and invisible humans can't help when the system hits the thing it was never trained on.
 

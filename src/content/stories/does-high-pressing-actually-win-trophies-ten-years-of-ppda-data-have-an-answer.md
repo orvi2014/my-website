@@ -17,7 +17,7 @@ This is a story about how a tactic became a faith, and what the numbers did to t
 
 ## Where did high pressing actually begin?
 
-It began in Italy, of all places: the home of sitting deep. Arrigo Sacchi's AC Milan, between 1987 and 1991, tore up the catenaccio rulebook and pressed.
+It began in Italy, of all places: the home of sitting deep. [Arrigo Sacchi's AC Milan](/chapters/football/ac-milan-1988-1994-the-last-true-footballing-dynasty-and-why-none-have-come-close-since), between 1987 and 1991, tore up the catenaccio rulebook and pressed.
 
 Sacchi never played professionally and was mocked for it ("you don't need to have been a horse to be a jockey," he replied). What he built at Milan was the prototype every modern presser still copies. His 4-4-2 was not a shape so much as a leash: the entire team had to stay inside a 25-metre vertical block, no more, with a high defensive line and a synchronised offside trap, so that the moment possession was lost the nearest three players could swarm the ball ([Coaches' Voice](https://www.coachesvoice.com/arrigo-sacchi-ac-milan-italy-coach-tactics/)). Ruud Gullit and Marco van Basten, two of the most expensive forwards on earth, were drilled to harass opposing centre-backs. The most luxurious attackers of their generation spent their afternoons defending from the front.
 

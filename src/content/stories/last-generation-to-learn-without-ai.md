@@ -73,7 +73,7 @@ I have a position on this, though I hold it carefully because I could be wrong.
 
 The thing worth preserving is not syntax knowledge. Let syntax go; I am happy to never memorise another API. The thing worth preserving is the experience of genuine difficulty. Of holding a hard problem until it yields. Of building understanding through resistance rather than through assistance.
 
-This probably means designing learning environments where AI is deliberately not available, not as punishment, but as deliberate friction. The same way athletes train without equipment that they use in competition. Not because the equipment is bad but because the body needs to know what it is like without it.
+This probably means designing [learning environments where AI is deliberately not available](/chapters/future/what-i-want-my-kids-to-know-how-to-do-without-ai), not as punishment, but as deliberate friction. The same way athletes train without equipment that they use in competition. Not because the equipment is bad but because the body needs to know what it is like without it.
 
 It probably also means being honest with young people about what AI can and cannot do: specifically, that it can produce answers without building the understanding that makes answers useful in new contexts.
 

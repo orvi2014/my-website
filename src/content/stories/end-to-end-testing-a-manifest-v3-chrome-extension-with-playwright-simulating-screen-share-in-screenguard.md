@@ -15,7 +15,7 @@ ScreenGuard's repo ships `npm run test:e2e`, which the README describes as brows
 
 ## Why does a Chrome extension need a real browser to test?
 
-A Manifest V3 extension is typically a handful of cooperating pieces, such as a service worker, content scripts and extension pages, that only behave correctly inside Chrome's extension runtime. A unit test can check the classification logic. It can't tell you whether the content script actually runs on the page, or whether the service worker wakes up when the popup flips a switch.
+A Manifest V3 extension is typically a handful of cooperating pieces, such as a service worker, content scripts and extension pages, that only behave correctly inside Chrome's extension runtime. A unit test can check the classification logic. It can't tell you whether [the content script actually runs](/chapters/building/chrome-extension-content-script-not-running-in-iframes) on the page, or whether the service worker wakes up when the popup flips a switch.
 
 The Playwright documentation describes the working setup: `chromium.launchPersistentContext` with `--disable-extensions-except` and `--load-extension` pointing at the built folder, then reading the extension ID from the service worker URL. The docs say extensions only work in Chromium when launched with a persistent context. That one sentence rules out the easy path of a fresh, throwaway browser per test.
 

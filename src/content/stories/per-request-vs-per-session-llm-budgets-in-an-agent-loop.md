@@ -88,7 +88,7 @@ This is a sketch, not Baar-Core's implementation. It skips the parts that take r
 
 The check has to run before the call. LiteLLM's agent iteration budgets work this way: the accumulated session cost is checked before each new call, and an exceeded budget returns a 429 with type `budget_exceeded` ([LiteLLM docs, 2026](https://docs.litellm.ai/docs/a2a_iteration_budgets)). Its session spend counters expire after a configurable TTL, so a long run needs that TTL set on purpose, not inherited.
 
-The enforcement has to sit outside the loop the model controls. AWS's Well-Architected guidance for agentic systems recommends layering per-cycle, per-task, and per-day limits, implemented outside the agent's control loop ([AWS Well-Architected, Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost07-bp01.md)). A prompt telling the model to watch its spending is a request, not a control.
+The enforcement has to sit outside the loop the model controls. AWS's Well-Architected guidance for agentic systems recommends layering per-cycle, per-task, and [per-day limits](/chapters/building/rolling-24-hour-llm-budget-vs-calendar-day-reset), implemented outside the agent's control loop ([AWS Well-Architected, Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost07-bp01.md)). A prompt telling the model to watch its spending is a request, not a control.
 
 The brake has to fail closed. If the estimate is missing, treat it as expensive. Silent defaults to zero are how a budget becomes decorative.
 

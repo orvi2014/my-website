@@ -67,7 +67,7 @@ None of this got faster. Some of it got marginally harder, because more of the s
 
 I also found the AI made me lazier about documentation, which is a debt I'm still paying down. When you can generate a function in thirty seconds, the instinct to explain why you're generating it weakens. Future me and future collaborators read code to understand intent. The model writes code without the context that created the need for it. That gap doesn't close itself, and I underestimated how much it would accumulate.
 
-There's a version of this problem that shows up in code reviews too. A function that looks sensible in isolation can be wrong for reasons that live entirely in the product decisions made six months ago. The AI doesn't know about those decisions. It can't. So the judgment layer, the part of a developer that holds the full context of what you're building and why, that part stays entirely yours.
+There's a version of this problem that shows up in code reviews too. A function that looks sensible in isolation can be wrong for reasons that live entirely in the product decisions made six months ago. The AI doesn't know about those decisions. It can't. So [the judgment layer](/chapters/ai-automation/what-the-ai-agent-still-cannot-replace-about-a-senior-developer), the part of a developer that holds the full context of what you're building and why, that part stays entirely yours.
 
 ## Is AI pair programming worth it?
 

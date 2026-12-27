@@ -47,7 +47,7 @@ Here's illustrative arithmetic, not a measurement: suppose a branch mishandles 5
 
 ## How should the handler treat both blocks?
 
-Walk the content array by block type. Keep the text for the record and for the user. Run each `tool_use` by its id, and return one `tool_result` per id. Dispatch on block type, never on position or `stop_reason` alone.
+Walk the content array by block type. Keep the text for the record and for the user. Run each `tool_use` by its id, and [return one `tool_result` per id](/chapters/ai-automation/asyncio-gather-loses-tool-results-when-one-call-fails). Dispatch on block type, never on position or `stop_reason` alone.
 
 ```python
 class TruncatedResponse(Exception):

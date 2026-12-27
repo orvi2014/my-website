@@ -19,7 +19,7 @@ It repeats because the agent's record of what it already did isn't part of the d
 
 It's tempting to treat a restart as a clean slate, where the worst case is lost work. That holds for a pure function. An agent that posts, pays, emails, or deletes is not a function. Each call is a permanent change in the outside world, and a restart undoes none of them.
 
-The failure has a simple shape. The agent finishes step 4 and calls the external API, and the API succeeds. Then the pod is evicted, or gets SIGTERM during a rolling update, before step 4 is marked complete anywhere durable. The new pod starts from step 4 and calls the API again.
+The failure has a simple shape. The agent finishes step 4 and calls the external API, and the API succeeds. Then the pod is evicted, or [gets SIGTERM during a rolling update](/chapters/ai-agents/python-agent-ignores-sigterm-cancelling-asyncio-tool-calls), before step 4 is marked complete anywhere durable. The new pod starts from step 4 and calls the API again.
 
 ## What Kubernetes Actually Does When a Pod Dies
 
@@ -27,7 +27,7 @@ It's common to blame the model for forgetting what it already did. The model was
 
 Here's the sequence in a Kubernetes deployment. On termination, the kubelet runs any preStop hook, sends SIGTERM to the container, and waits out the grace period (30 seconds by default) before sending SIGKILL, according to the [Kubernetes pod lifecycle documentation](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/). Thirty seconds is enough for an agent to finish one API call and nowhere near enough to finish a long sequence of them. The [Kubernetes Jobs documentation](https://kubernetes.io/docs/concepts/workloads/controllers/job/) says a Job starts a new Pod if the first one fails or is deleted, for example after a node failure or reboot. That replacement is how a task ends up running more than once.
 
-Deployments fail the same way through a different path. The pod doesn't own the task. A queue consumer that dies before acknowledging a message gets that message redelivered to the replacement pod, which is at-least-once delivery again.
+Deployments fail the same way through a different path. The pod doesn't own the task. A queue consumer that dies before acknowledging a message gets [that message redelivered](/chapters/ai-automation/webhook-retries-trigger-duplicate-ai-agent-runs) to the replacement pod, which is at-least-once delivery again.
 
 ## Is the Model Forgetting, or Is the Platform Retrying?
 

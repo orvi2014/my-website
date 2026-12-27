@@ -57,7 +57,7 @@ It was. And the magic attracted exactly the wrong people.
 
 Five dollars is the price at which it makes sense to summon a courier for one sweater you're returning to an online store. It is not the price at which it makes sense to route a business's outbound shipping. So Shyp filled up with infrequent, low-value, single-item shippers, which is about the most expensive customer per pickup you could possibly design for: a driver, a time window, packing materials, and human labor, all spent on one item worth less than the cost of collecting it. In May 2016 the company [swapped the flat fee for variable packaging-based pricing](https://techcrunch.com/2016/05/02/shyp-rolls-out-its-new-packaging-pricing-model-to-all-customers/) and started chasing business accounts. Too late. The entire operation had been built around the cohort the old price had selected. Shyp [shut down on 27 March 2018](https://techcrunch.com/2018/03/27/on-demand-shipping-startup-shyp-is-shutting-down/) having raised $62.1 million.
 
-A first price set in a vacuum isn't a revenue decision. It's a casting decision, and the people it casts will write your roadmap for the next three years whether you invited them to or not.
+A first price set in a vacuum isn't a revenue decision. It's a casting decision, and the people it casts will [write your roadmap](/chapters/building/when-every-saas-looks-the-same-the-commoditization-problem) for the next three years whether you invited them to or not.
 
 ## Can't you just raise prices later?
 

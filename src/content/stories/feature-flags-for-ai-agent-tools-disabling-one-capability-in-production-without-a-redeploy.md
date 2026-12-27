@@ -21,7 +21,7 @@ The Model Context Protocol has a notification for this, [`notifications/tools/li
 
 ## How do you build a kill switch for a single agent tool?
 
-Check the flag inside the tool dispatcher on every call, default to off when the flag service is unreachable, and return a structured refusal to the model instead of an exception. Put the check where the call actually runs, not in the prompt or the tool list, because a model can ignore both.
+Check the flag inside the tool dispatcher on every call, default to off when the flag service is unreachable, and return a structured refusal to the model instead of an exception. Put the check where the call actually runs, [not in the prompt](/chapters/ai-agents/ai-agent-negotiating-with-another-agent-binding-limits) or the tool list, because a model can ignore both.
 
 Evaluate the flag per call, with a cache TTL of a few seconds at most. A longer cache means a disabled tool keeps running for minutes after you flip the switch, which is the exact window you were trying to close.
 

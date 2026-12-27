@@ -59,7 +59,7 @@ def approve(action_id):
     return execute(action_id)
 ```
 
-The confirm page and the POST must belong to an authenticated approver. Either require a login session before the page renders, or bind the nonce to the intended recipient and check that binding in `consume_nonce`. Add CSRF protection to the form as well. Without these, anyone the email is forwarded to, and any scanner that does submit forms, can approve. That makes `actor=current_user()` meaningless, because the log would name whoever the request came from, not the approver.
+The confirm page and the POST must belong to [an authenticated approver](/chapters/ai-agents/approving-ai-agent-actions-from-slack-or-telegram-approver-authentication-replay-protection-and-stale-approvals). Either require a login session before the page renders, or bind the nonce to the intended recipient and check that binding in `consume_nonce`. Add CSRF protection to the form as well. Without these, anyone the email is forwarded to, and any scanner that does submit forms, can approve. That makes `actor=current_user()` meaningless, because the log would name whoever the request came from, not the approver.
 
 A scanner that fetches the GET page gets a nonce it never uses. It would have to parse the form and submit it, and none of the sources I found document scanners doing that. That's an inference from the design, not a measured property.
 

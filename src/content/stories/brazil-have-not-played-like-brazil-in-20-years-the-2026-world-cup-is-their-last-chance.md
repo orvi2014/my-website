@@ -67,7 +67,7 @@ Brazil finished fifth in CONMEBOL qualifying, their worst campaign on record: 28
 
 Now split the five matches into the two nobody-games and the three real ones. Against Haiti, roughly 1.56 xG to 0.23. Against Scotland, 4.46 to 1.13. Those two carry the aggregate on their own.
 
-In the competitive matches the picture inverts. Morocco drew 1-1 and out-created them, 1.53 xG to Brazil's 1.23, with Brazil on 51% of the ball. Japan gave Brazil 69% possession and around 2.07 xG, and Brazil still needed Martinelli at 95:00. Norway gave them 34% and 0.75 open-play xG. Brazil's tournament profile looked healthy because two of five opponents could not defend a corner.
+In the competitive matches the picture inverts. Morocco drew 1-1 and out-created them, 1.53 xG to Brazil's 1.23, with Brazil on 51% of the ball. Japan gave Brazil 69% possession and around 2.07 xG, and Brazil still needed Martinelli at 95:00. Norway gave them 34% and 0.75 open-play xG. Brazil's tournament profile looked healthy because two of five opponents [could not defend a corner](/chapters/football/set-pieces-won-euro-2024-the-data-proves-we-still-do-not-take-them-seriously-enough).
 
 Then there are the host conditions. Summer kick-offs in North America mean mandatory cooling breaks, and Ancelotti's own account of the exit was blunt: "I think we lost the World Cup during the hydration break against Norway," the mistake being "thinking the team had lost control of the match when they hadn't." A structural feature of a USA-hosted tournament handed him a three-minute window to make a decision he did not need to make.
 

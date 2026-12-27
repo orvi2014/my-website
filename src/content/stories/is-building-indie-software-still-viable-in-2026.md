@@ -42,9 +42,9 @@ This distinction is critical. Imagine 1,000 people each flip a coin ten times, a
 
 ## Does AI make indie software development more viable?
 
-Only partly. AI compressed the time to prototype from months to weeks, but it didn't compress customer acquisition, infrastructure maintenance, or the need to sustain yourself while the business doesn't yet pay.
+Only partly. AI compressed the time to prototype from months to weeks, but it didn't compress customer acquisition, infrastructure maintenance, or the need to [sustain yourself while the business doesn't yet pay](/chapters/building/what-bootstrapped-actually-means-when-your-savings-are-running-out).
 
-That speed-up is real. Cursor and Claude have materially changed how fast solo developers build. But the human cost hasn't moved: [54% of founders reported burnout in the previous 12 months in Sifted's 2025 founder mental-health survey](https://sifted.eu/articles/founders-mental-health-2025), and a solo founder running a business that might not produce income for 18-24 months has no co-founder to absorb any of it. AI also didn't change the economics of attention: more solo developers can now build more software, which means more software competing for a finite pool of attention. There are more viable product *ideas*. There are far more products that are technically viable but will never be discovered.
+That speed-up is real. Cursor and Claude have materially changed how fast solo developers build. But the human cost hasn't moved: [54% of founders reported burnout in the previous 12 months in Sifted's 2025 founder mental-health survey](https://sifted.eu/articles/founders-mental-health-2025), and a solo founder running a business that might not produce income for 18-24 months has [no co-founder to absorb any of it](/chapters/building/the-real-cost-of-building-a-saas-with-no-co-founder). AI also didn't change the economics of attention: more solo developers can now build more software, which means more software competing for a finite pool of attention. There are more viable product *ideas*. There are far more products that are technically viable but will never be discovered.
 
 ## Is indie development only for the wealthy?
 

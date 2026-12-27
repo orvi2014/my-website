@@ -110,7 +110,7 @@ Build for the case where a downstream agent refuses your request. Not because it
 
 When you connect agents across teams or organisations, create shared definitions for trust levels. "Operator-level trust" should mean the same thing to both sides of the interface.
 
-Instrument your pipelines to log refusals and deferrals explicitly, not just task completion. Silent deferrals are the hardest failures to find.
+[Instrument your pipelines](/chapters/ai-automation/langfuse-vs-arize-phoenix-vs-langsmith-choosing-an-llm-observability-tool-for-agent-traces) to log refusals and deferrals explicitly, not just task completion. Silent deferrals are the hardest failures to find.
 
 The companies doing multi-agent coordination well are doing it through discipline, monitoring, and deliberate negotiation about rules across teams. The infrastructure did not make it easy. Their habits did.
 

@@ -45,7 +45,7 @@ Those two numbers are the crux. If web APIs behave anything like those libraries
 
 ## What does a drift check look like in code?
 
-Run both. Use the spec diff as a cheap gate, then add a live shape capture that compares what the server returns against a stored baseline. The sketches below are minimal, and they aren't APIDiffGuard's implementation.
+Run both. Use the spec diff as a cheap gate, then add a live shape capture that compares [what the server returns against a stored baseline](/chapters/ai-automation/api-changed-its-content-type-header-catch-it-early). The sketches below are minimal, and they aren't APIDiffGuard's implementation.
 
 The spec gate fails the PR on error-level breaking changes:
 

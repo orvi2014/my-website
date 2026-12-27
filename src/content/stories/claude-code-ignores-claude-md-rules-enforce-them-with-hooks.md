@@ -128,4 +128,4 @@ A blocked agent also doesn't stop. It looks for another route. A regex that matc
 
 ## What Will Repositories Look Like Next?
 
-My guess is that repositories will ship shorter instruction files, along with a hooks directory that gets the same review as the code it protects. By late 2027, I expect the first question in an agent code review to shift from "did you tell the agent?" to "which hook blocks it, and what does its canary output show?" CLAUDE.md will read as a statement of intent. The enforced policy is the part a team can actually test.
+My guess is that repositories will ship shorter instruction files, along with a hooks directory that gets the same review as the code it protects. By late 2027, I expect the first question in an [agent code review](/chapters/ai-agents/coding-agents-that-edit-the-tests-detecting-weakened-assertions-and-special-cased-fixes-in-agent-pull-requests) to shift from "did you tell the agent?" to "which hook blocks it, and what does its canary output show?" CLAUDE.md will read as a statement of intent. The enforced policy is the part a team can actually test.
