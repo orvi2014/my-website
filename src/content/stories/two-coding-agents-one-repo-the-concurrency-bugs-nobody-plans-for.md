@@ -21,7 +21,7 @@ A simple test: If both agents have to make the same decision, like the shape of 
 
 Git finds collisions in text at merge time, and most of the damage happens before any merge. Two agents sharing one working tree will overwrite each other's half-written files without leaving a conflict marker. Two agents sharing one dev database run migrations against each other. Two agents that each start a dev server grab the same port, and the second one either crashes with a port-in-use error or quietly moves to the next free port, so your browser tab or test runner keeps hitting the first agent's server. Then both run the test suite against state the other one changed, so a green run tells you nothing about either agent's work.
 
-A branch per agent fixes the file layer. It does nothing for the database, the port, the `.env`, the lockfile, or the decision two agents made differently in two places. Git merges what people wrote. It can't tell that two agents put incompatible assumptions into code that merges cleanly.
+[A branch per agent fixes the file layer](/chapters/ai-agents/git-worktrees-vs-containers-for-parallel-coding-agents). It does nothing for the database, the port, the `.env`, the lockfile, or the decision two agents made differently in two places. Git merges what people wrote. It can't tell that two agents put incompatible assumptions into code that merges cleanly.
 
 ## Why do multi-agent coding failures go unnoticed?
 

@@ -47,7 +47,7 @@ The third is tradeoff reasoning under real constraint. I can tell an AI agent "b
 
 When AI handles the routine work, judgment calls don't disappear; they become the entire job. My output increased measurably, but the proportion of time I spent on judgment calls went up, not down.
 
-When I leaned into AI agents more aggressively about eighteen months ago, my output increased noticeably. I was shipping more features, writing more tests, spending less time on boilerplate. That was real and I'm not going to undersell it.
+When I [leaned into AI agents more aggressively](/chapters/ai-automation/what-do-i-call-myself-now) about eighteen months ago, my output increased noticeably. I was shipping more features, writing more tests, spending less time on boilerplate. That was real and I'm not going to undersell it.
 
 But something else happened that I didn't expect. The proportion of my time spent on *judgment calls* went up, not down. Because the AI was handling the easy parts, the hard parts remained. The parts that required me to sit with a problem, read old code, talk to someone who understood the business, and make a call that couldn't be delegated to a prompt.
 

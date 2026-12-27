@@ -17,7 +17,7 @@ Seventeen years later, the false 9 is essentially extinct at the elite level. Th
 
 A false 9 is a forward who wears the centre-forward's number but deliberately abandons the centre-forward's position, dropping deep into midfield to create an unmarkable extra man. The whole point is the dilemma it forces: if a centre-back follows him out, the defensive line breaks and wingers run into the gap; if nobody follows, the false 9 receives the ball in 30 yards of space and dictates the game.
 
-At Barcelona, Guardiola's 4-3-3 became, in possession, something closer to a 2-3-5 with Messi as a roaming tenth man. Samuel Eto'o stretched the right channel, Thierry Henry attacked the left, and Xavi and Andrés Iniesta fed the half-spaces: the vertical corridors between the centre and the touchline where a defence cannot decide who is responsible. Messi was the hinge. It was positional play in its purest form: occupy every line, overload the middle, and make the opponent choose who to leave free.
+At Barcelona, [Guardiola's 4-3-3](/chapters/football/the-4-3-3-keeps-dying-and-coming-back-here-is-why-no-formation-can-kill-it) became, in possession, something closer to a 2-3-5 with Messi as a roaming tenth man. Samuel Eto'o stretched the right channel, Thierry Henry attacked the left, and Xavi and Andrés Iniesta fed the half-spaces: the vertical corridors between the centre and the touchline where a defence cannot decide who is responsible. Messi was the hinge. It was positional play in its purest form: occupy every line, overload the middle, and make the opponent choose who to leave free.
 
 ## Who actually invented the false 9?
 

@@ -43,7 +43,7 @@ It didn't hold. A [2015 replication attempt by Fehr, Hakimov and Kübler](https:
 
 [Carmon and Ariely's 2000 study](https://people.duke.edu/~dandan/webfiles/PapersPI/Value%20Buyer%20and%20Seller.pdf) in the *Journal of Consumer Research* used a real Duke basketball ticket lottery, real students, real money. Losers said they'd pay about $170 for a ticket. Winners said they'd sell theirs for about $2,400. Fourteen times. In a market where everyone understood the procedure perfectly, because everyone had been camping in tents for weeks to be in it.
 
-[Morewedge and Giblin's 2015 review](https://pubmed.ncbi.nlm.nih.gov/25939336/) in *Trends in Cognitive Sciences* is what settled it for me. They argue the driver is cognitive framing and biased memory retrieval rather than raw loss aversion. The mechanism moved. The phenomenon stayed exactly where it was. We were wrong about why, not whether.
+[Morewedge and Giblin's 2015 review](https://pubmed.ncbi.nlm.nih.gov/25939336/) in *Trends in Cognitive Sciences* is what settled it for me. They argue the driver is cognitive framing and biased memory retrieval rather than [raw loss aversion](/chapters/psychology/loss-aversion-in-saas-pricing-why-freemium-works-and-most-people-deploy-it-wrong). The mechanism moved. The phenomenon stayed exactly where it was. We were wrong about why, not whether.
 
 ## What does this actually cost a software company?
 

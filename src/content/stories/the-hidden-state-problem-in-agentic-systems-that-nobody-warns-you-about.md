@@ -53,7 +53,7 @@ So the obvious counterargument, just put the suspension notice in context and le
 
 ## Why Do Multi-Agent Systems Make Hidden State Worse?
 
-Because every agent boundary is a place where implicit decisions get dropped. The parent's context doesn't cross into the child. Only the instruction does.
+Because every agent boundary is a place where implicit decisions get dropped. [The parent's context doesn't cross into the child](/chapters/ai-agents/how-much-context-should-an-orchestrator-give-a-subagent-briefs-full-transcripts-and-what-gets-lost). Only the instruction does.
 
 Walden Yan's [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents), published by Cognition in June 2025, has the cleanest illustration I know of. Ask a system to build a Flappy Bird clone. It spawns one subagent for the background and one for the bird. The first misreads the brief and produces a Super Mario Bros. background. The second produces a bird that doesn't move like Flappy Bird and doesn't match the art it's flying over. Neither subagent did anything wrong given what it was actually told. Yan's phrasing: "actions carry implicit decisions, and conflicting decisions carry bad results."
 

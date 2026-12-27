@@ -21,7 +21,7 @@ The problem is this reasoning treats human review as free and infinitely reliabl
 
 Human-in-the-loop (HITL) started as a liability hedge, not an accuracy strategy. That origin explains why it has outlived its usefulness in many contexts.
 
-The default exists because early AI deployments failed in ways that were visible and embarrassing. When GPT-3 shipped and companies started building on it, the failure mode was hallucination at a rate that was operationally untenable. A human reviewer catching bad outputs before they reached customers made economic sense: the AI error rate was high enough that reviewing everything cost less than letting the errors slip through. That calculus was correct in 2021. It is not uniformly correct in 2026, and applying it wholesale is costing you money without buying you the accuracy you think you're getting.
+The default exists because early AI deployments failed in ways that were visible and embarrassing. When GPT-3 shipped and companies started building on it, the failure mode was [hallucination at a rate that was operationally untenable](/chapters/ai-agents/hallucination-in-production-agents-the-real-risk-profile-nobody-discusses-honestly). A human reviewer catching bad outputs before they reached customers made economic sense: the AI error rate was high enough that reviewing everything cost less than letting the errors slip through. That calculus was correct in 2021. It is not uniformly correct in 2026, and applying it wholesale is costing you money without buying you the accuracy you think you're getting.
 
 ## How Much Does Human-in-the-Loop Review Cost Compared to Autonomous AI Agents?
 

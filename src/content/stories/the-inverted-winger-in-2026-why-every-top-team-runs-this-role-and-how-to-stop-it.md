@@ -39,7 +39,7 @@ Liverpool's 4-3-3 that season was built to punish exactly the kind of team Madri
 
 Which is worth sitting with. Madrid's left winger, the fastest attacker on the pitch and the man they were hunting with crossfield passes from the fourth minute, spent a European Cup final minding an opposition right-back. Their right winger was a central midfielder.
 
-The logic was that Liverpool's own inversion created the target. Mohamed Salah tucks inside from the right, which is what makes Alexander-Arnold's high positioning both viable and necessary, because someone has to hold the width Salah abandons. Liverpool's defensive right flank is therefore structurally thin in transition. Ancelotti did not try to out-build Liverpool. He parked Vinícius in that thin channel, told him to stay there, and waited.
+The logic was that Liverpool's own inversion created the target. Mohamed Salah tucks inside from the right, which is what makes Alexander-Arnold's high positioning both viable and necessary, because someone has to hold the width Salah abandons. Liverpool's defensive right flank is therefore structurally thin in transition. [Ancelotti did not try to out-build Liverpool](/chapters/football/how-real-madrid-win-the-champions-league-with-counter-attack-when-they-are-supposed-to-possess). He parked Vinícius in that thin channel, told him to stay there, and waited.
 
 ## Did Courtois win Real Madrid the 2022 Champions League final, or did Ancelotti's plan?
 

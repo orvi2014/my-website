@@ -9,7 +9,7 @@ tags: ["white label client portal", "custom domain ssl", "TLS automation", "clie
 featured: false
 ---
 
-A white-label client portal on a custom domain needs an SSL certificate issued, validated and renewed for every agency that uses it, and most of the work is in the renewals, not the first certificate. Setup is a renewal schedule, not a one-time task. I learned what silent failure costs from a different system: on 2026-07-21 a lockout check in my X bot returned True, the caller skipped one action, and the loop ran for 3.5 more days. The certificate is the easy part. The hard part is the day it quietly stops being valid, and the system gives you no reason to look.
+A [white-label client portal](/chapters/building/per-tenant-theming-in-a-white-label-portal-without-rebuilds) on a custom domain needs an SSL certificate issued, validated and renewed for every agency that uses it, and most of the work is in the renewals, not the first certificate. Setup is a renewal schedule, not a one-time task. I learned what silent failure costs from a different system: on 2026-07-21 a lockout check in my X bot returned True, the caller skipped one action, and the loop ran for 3.5 more days. The certificate is the easy part. The hard part is the day it quietly stops being valid, and the system gives you no reason to look.
 
 ## Is a custom-domain portal worth the extra work?
 

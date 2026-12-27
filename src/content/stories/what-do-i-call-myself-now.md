@@ -47,7 +47,7 @@ In 2013, the implementation took maybe 70% of my mental load. Holding syntax in 
 
 Now the problem gets everything. The tax is gone.
 
-I use Claude Code from the CLI. I run agents, one per project, each carrying the full context of that codebase. I do not write the code. I write the brief. I describe what needs to exist, what constraints matter, what trade-offs I am willing to make. The agent builds. I review. I redirect. I catch the places where it is confidently wrong, which requires understanding the system underneath; you cannot catch what you do not understand.
+I use Claude Code from the CLI. I run agents, one per project, each carrying the full context of that codebase. I do not write the code. [I write the brief](/chapters/ai-automation/a-year-of-ai-pair-programming-what-actually-changed). I describe what needs to exist, what constraints matter, what trade-offs I am willing to make. The agent builds. I review. I redirect. I catch the places where it is confidently wrong, which requires understanding the system underneath; you cannot catch what you do not understand.
 
 As recently as 2022, I could not have shipped a product in under four months. Not because I lacked capability. Because the overhead made thinking otherwise impossible. Then I shipped [AgencyHandy](https://agencyhandy.com) in 45 days. That cracked something open. Now I can pivot a product twice in a day. Different product, different context, different stack.
 
@@ -97,7 +97,7 @@ I want to say something carefully here because I think it matters.
 
 The frustrated afternoons with StackOverflow. The wrong library choices and living with their consequences. The slow building of intuition through mistakes that cost me real time. I did not enjoy any of it. But something was being built inside it that I did not recognise as valuable until I started working without it.
 
-My concern for developers who start today is not that AI will take their jobs. It is that skipping the friction might mean skipping what the friction was building. Not the syntax. I am happy to never memorise syntax again. But the judgment underneath the syntax. The feel for when a system is fragile. The instinct that something is wrong before you can explain why.
+My concern for developers who start today is not that AI will take their jobs. It is that skipping the friction might mean skipping what the friction was building. Not the syntax. I am happy to never memorise syntax again. But the [judgment underneath the syntax](/chapters/ai-automation/what-the-ai-agent-still-cannot-replace-about-a-senior-developer). The feel for when a system is fragile. The instinct that something is wrong before you can explain why.
 
 That instinct was built in the years when there was no other way to work except slowly, sometimes badly, all the way through.
 

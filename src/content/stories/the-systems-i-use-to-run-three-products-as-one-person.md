@@ -19,7 +19,7 @@ I'm not telling you to stop. I obviously didn't. I'm telling you to be precise a
 
 Yes, under two conditions, and the second one is the hard one. The products have to share a substrate. And two of the three have to be starved of your attention on purpose, by you, on a schedule, rather than starved by accident because the newest one keeps eating everything. Three products isn't the failure mode. Three products that each believe they're the priority is.
 
-The arithmetic here is public and unkind. MicroConf's [State of Independent SaaS](https://microconf.com/state-of-indie-saas) surveyed roughly 700 independent founders: 38% of those businesses earned under $10,000 in *annual* revenue, and about 1% crossed $1M ARR. That's the real context for your decision, not motivational trivia. It isn't a bell curve you land somewhere in the middle of. It's a long tail with a lottery attached, and any single product you build starts with an expected value close to zero.
+The arithmetic here is public and unkind. MicroConf's [State of Independent SaaS](https://microconf.com/state-of-indie-saas) surveyed roughly 700 independent founders: 38% of those businesses earned under $10,000 in *annual* revenue, and about 1% crossed $1M ARR. That's the real context for your decision, not motivational trivia. It isn't a bell curve you land somewhere in the middle of. It's [a long tail with a lottery attached](/chapters/building/is-building-indie-software-still-viable-in-2026), and any single product you build starts with an expected value close to zero.
 
 Then there's survival. Bureau of Labor Statistics figures put [77.9% of new establishments through year one and about 51.4% at five years](https://www.bls.gov/opub/ted/2024/1-year-survival-rates-for-new-business-establishments-by-year-and-location.htm). Call it a coin flip over five years, and that's for businesses with employees, revenue, and usually a market somebody validated before signing a lease.
 
@@ -29,7 +29,7 @@ So the honest framing of your situation isn't "should I focus." It's that you're
 
 Because a new product is the only place where the feedback is guaranteed positive. Every commit works. No design decision has been punished yet. Nothing has failed, because nothing has been shown to anyone who could reject it.
 
-The uncomfortable version is that what you're running from isn't boredom. It's the verdict. Product one has been live long enough to be judged, the judgment is arriving, and it isn't good. Building product two means it never has to land, because now there's an explanation for the flat numbers. You're split. You're busy. You're running a portfolio. The portfolio is an alibi.
+The uncomfortable version is that what you're running from isn't boredom. It's the verdict. Product one has [been live long enough to be judged](/chapters/building/why-most-solo-founders-give-up-at-the-same-place-in-the-product-journey), the judgment is arriving, and it isn't good. Building product two means it never has to land, because now there's an explanation for the flat numbers. You're split. You're busy. You're running a portfolio. The portfolio is an alibi.
 
 I did this. My writing site sat at 281 followers on X for months while I told myself the problem was reach. When I finally instrumented it, impressions correlated with follows at r=0.38 and engagement correlated at r=0.80. The lever had been sitting in plain sight the entire time. Nothing had blocked me from pulling it. I'd just been somewhere else, building.
 

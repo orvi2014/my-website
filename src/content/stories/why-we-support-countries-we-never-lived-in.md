@@ -21,7 +21,7 @@ I did not know what a World Cup was. I did not know the offside rule, what a cle
 
 France scored. And the crowd stopped.
 
-Not the slow exhale of a team going behind. A full stop. Like someone had cut the sound. All those people, all that colour and noise, and suddenly nothing. My father said nothing. Everyone said nothing. I did not understand the game but I understood that feeling: the way a crowd that loud can become that quiet, and what that silence means when it does.
+Not the slow exhale of a team going behind. A full stop. Like someone had cut the sound. All those people, all that colour and noise, and suddenly nothing. My father said nothing. Everyone said nothing. I did not understand the game but I understood that feeling: the way [a crowd that loud](/chapters/football/african-football-culture-at-world-cup-2026-why-the-continent-s-support-changes-the-tournament) can become that quiet, and what that silence means when it does.
 
 That night, I became a Brazil fan. Not because they won. Because they lost, and the silence that followed told me how much they were loved.
 

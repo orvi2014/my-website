@@ -130,7 +130,7 @@ The unsettling possibility is that the laws of physics may be one such fact. As 
 
 The universe is lawful without being deterministic. Quantum mechanics revealed that reality is constrained by laws without being scripted: possibilities delimited rather than fates predetermined.
 
-For centuries, lawfulness was equated with determinism. If the universe followed precise rules, then the future was fixed by the past.
+For centuries, lawfulness was equated with determinism. If the universe followed precise rules, then [the future was fixed by the past](/chapters/philosophy/free-will-ai-prediction).
 
 Given complete knowledge, everything could be predicted.
 

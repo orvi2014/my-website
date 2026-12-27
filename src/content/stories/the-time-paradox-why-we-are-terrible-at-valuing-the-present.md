@@ -9,7 +9,7 @@ tags: ["present moment", "philosophy", "time perception", "psychology", "tempora
 featured: false
 ---
 
-There is a particular kind of exhaustion that hits me around 11pm in Dhaka. Not physical tiredness, but the strange fatigue of having been somewhere else in my head all day. I look up from my laptop and realize the sun went down hours ago. The fan is running, the city is doing its usual thing outside my window, and I have been somewhere between a deadline three weeks out and a conversation from Tuesday that I should have handled differently. The actual Tuesday, the one that just happened, I barely caught it.
+There is a particular kind of exhaustion that hits me around 11pm in Dhaka. Not physical tiredness, but the strange fatigue of having been somewhere else in my head all day. I look up from my laptop and realize the sun went down hours ago. The fan is running, the city is doing its usual thing outside my window, and I have been somewhere between a deadline three weeks out and a conversation from Tuesday that [I should have handled differently](/chapters/philosophy/what-regret-is-actually-for). The actual Tuesday, the one that just happened, I barely caught it.
 
 This keeps happening. And the maddening part is that I know, in an abstract intellectual sense, that the present is all I actually have. Every philosopher from Marcus Aurelius to every mindfulness app on the App Store will tell you the same thing. Yet I treat the present like a layover. Somewhere to wait until I get to the place I am actually going.
 

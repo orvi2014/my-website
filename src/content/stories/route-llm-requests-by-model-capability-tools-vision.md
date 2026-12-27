@@ -9,7 +9,7 @@ tags: ["LLM routing", "model capability", "tool calling", "function calling", "v
 featured: false
 ---
 
-To route LLM requests by capability, filter candidate models on the hard requirements first: tool calling, image input, context size. Then pick the cheapest model that survives the filter. Cost-based routing only makes sense after that filter, because a model that can't accept an image doesn't give you a worse answer. It gives you an error.
+To route LLM requests by capability, filter candidate models on the hard requirements first: tool calling, image input, context size. Then [pick the cheapest model that survives the filter](/chapters/building/route-llm-requests-by-latency-budget-not-just-cost). Cost-based routing only makes sense after that filter, because a model that can't accept an image doesn't give you a worse answer. It gives you an error.
 
 FrugalGPT (Chen, Zaharia and Zou, 2023) reported matching GPT-4's accuracy on the tasks it tested at up to 98% lower cost, by cascading each query through cheaper APIs first ([arXiv:2305.05176](https://arxiv.org/abs/2305.05176)). On the benchmarks FrugalGPT tested, cost routing works. The bigger risk is that cost-first routing sends requests to models that can't take them at all.
 

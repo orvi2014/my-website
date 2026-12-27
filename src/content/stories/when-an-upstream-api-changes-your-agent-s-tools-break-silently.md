@@ -61,7 +61,7 @@ So I'm arguing that breaking-change detection should stop being the provider's j
 
 ## How Do You Detect API Breaking Changes Before They Reach Production?
 
-Record what the upstream actually returns. Diff it on a schedule against what it returned before. When the diff touches something your tools depend on, alert a human. That's the idea behind [APIDiffGuard](https://apidiffguard.com), which I built after the X agent taught me the same lesson one time too many.
+Record [what the upstream actually returns](/chapters/ai-automation/api-changed-its-content-type-header-catch-it-early). Diff it on a schedule against what it returned before. When the diff touches something your tools depend on, alert a human. That's the idea behind [APIDiffGuard](https://apidiffguard.com), which I built after the X agent taught me the same lesson one time too many.
 
 The scope is deliberately small. It monitors API responses, detects schema drift, compares versions, and alerts developers before an integration breaks. The design choice I care about most is that it diffs observed responses and doesn't trust the spec on its own. It can import an OpenAPI document, but a spec is a promise and a response is what actually happened, and my entire argument is that the two drift apart.
 

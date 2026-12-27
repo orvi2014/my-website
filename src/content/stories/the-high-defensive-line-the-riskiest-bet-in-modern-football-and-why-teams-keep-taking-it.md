@@ -15,7 +15,7 @@ That scoreline did more to shape the popular understanding of the high defensive
 
 ## What is a high defensive line in football?
 
-A high defensive line is a defence that holds its backline far up the pitch (often near or beyond the halfway line) to compress the space the opponent can play in and spring the offside trap. It is the back end of a pressing system, not a standalone choice.
+A high defensive line is a defence that holds its backline far up the pitch (often near or beyond the halfway line) to compress the space the opponent can play in and spring [the offside trap](/chapters/football/ajax-1970-1974-how-eleven-dutch-players-permanently-changed-how-football-is-played). It is the back end of a pressing system, not a standalone choice.
 
 The point people miss is that the line height is downstream of everything happening in front of it. When Pep Guardiola, Jürgen Klopp and Xabi Alonso push a back four to the centre circle, they are not gambling on their centre-backs winning footraces. They are buying *vertical compactness*: squeezing the 105 metres of pitch into a 35-metre band where their midfield can hunt. A 4-3-3 that defends with its line on halfway and its forwards pressing the opposition's centre-backs is trying to make the playing surface small. The line is the floor of the box; the press is the lid. Remove the lid and the floor looks suicidal. Keep it on and the floor is the safest place on the pitch.
 

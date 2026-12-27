@@ -19,7 +19,7 @@ Not in a dramatic way. Not crying-into-my-keyboard miserable. More like flat. Li
 
 You feel empty while busy because busyness produces all the signals of meaning without any of the substance: effort, output, acknowledgement, the satisfying click of a completed task. The confusion is structural, not accidental, and it starts early.
 
-In Bangladesh, in my family, in the culture I grew up in, doing nothing was almost morally suspect. Rest had to be earned. Leisure had to be justified by the labor that preceded it. The implicit message was: a full schedule is a virtuous life. An empty afternoon is a character flaw.
+In Bangladesh, in my family, in the culture I grew up in, doing nothing was almost morally suspect. [Rest had to be earned](/chapters/human/why-rest-is-the-most-productive-thing-i-do). Leisure had to be justified by the labor that preceded it. The implicit message was: a full schedule is a virtuous life. An empty afternoon is a character flaw.
 
 Then I moved into tech, which took that instinct and amplified it with venture capital aesthetics. Now not only should you be working all the time, you should be *building* all the time, *learning* all the time, *optimizing* all the time. The startup world has turned busyness into an identity. If you're not grinding, you're falling behind. If you're not busy, you're not serious.
 

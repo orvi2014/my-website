@@ -19,7 +19,7 @@ I've been sitting with that feeling long enough now that I think I understand wh
 
 Happiness is a feeling about your internal state. Meaning requires an object outside yourself, something you're oriented toward that would matter even if you weren't having a good time.
 
-This isn't a new question. Aristotle was already arguing about it in the fourth century BC, distinguishing between *hedonia*, the satisfaction of desires and pleasurable experience, and *eudaimonia*, which translates awkwardly as "flourishing" but means something closer to: being fully what you are, in service of something beyond yourself.
+This isn't a new question. Aristotle was already arguing about it in the fourth century BC, distinguishing between *hedonia*, the satisfaction of desires and pleasurable experience, and *eudaimonia*, which translates awkwardly as "flourishing" but means something closer to: [being fully what you are](/chapters/philosophy/what-does-it-mean-to-live-a-good-life-my-incomplete-answer), in service of something beyond yourself.
 
 Most of our cultural machinery is built for the hedonic track. Feel good. Reduce friction. Maximise comfort. A lot of products, and honestly a lot of the productivity tools I've used as a developer and founder, are essentially hedonia machines. They want to make your day smoother. That's not worthless. Suffering is real and I'm not about to romanticise difficulty for its own sake. But smooth isn't the same as rich. A life with no friction can still be genuinely empty.
 
