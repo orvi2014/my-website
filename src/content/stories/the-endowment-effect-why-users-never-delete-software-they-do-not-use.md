@@ -57,7 +57,7 @@ Then there's the pattern I only saw after a few renewal cycles. Cancellations do
 
 I've watched dormant accounts hit the password reset flow and abandon it. They came back to cancel, couldn't log in, gave up. The subscription survived because leaving was more annoying than staying. That counts as retention. It isn't any.
 
-People don't keep software because it's valuable. They keep it because deleting it means conceding that buying it was a mistake.
+People don't keep software because it's valuable. They keep it because deleting it means [conceding that buying it was a mistake](/chapters/psychology/the-psychology-of-commitment-how-small-yeses-lead-to-big-ones).
 
 ## Why do experienced teams still get this wrong?
 

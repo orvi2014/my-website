@@ -45,7 +45,7 @@ Research published in Nature Human Behaviour tracked public interest across Twit
 
 At the individual level, this shows up as a growing gap between the kind of attention you want to have and the kind you actually have. People want to read long books, follow complex arguments, [sit with difficult ideas long enough](/chapters/future/last-generation-to-learn-without-ai) to do something with them. Many people are failing at this not because they lack interest but because years of environments optimized for rapid context-switching have recalibrated their baseline.
 
-A 2023 Microsoft report on hybrid work found that the average time workers spend on a single task before switching has dropped significantly since 2020, and that the most common cause is self-interruption, not external requests. People break their own focus before anyone else has a chance to. ([Microsoft WorkLab, 2023](https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work))
+A 2023 Microsoft report on [hybrid work](/chapters/future/what-cities-become-when-remote-work-is-the-default) found that the average time workers spend on a single task before switching has dropped significantly since 2020, and that the most common cause is self-interruption, not external requests. People break their own focus before anyone else has a chance to. ([Microsoft WorkLab, 2023](https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work))
 
 I notice this in myself constantly. There is a version of me who could hold a hard technical problem in his head for three hours without fragmenting his concentration across twelve channels. I am not sure that version of me exists anymore in the same form. I have been working to get him back.
 

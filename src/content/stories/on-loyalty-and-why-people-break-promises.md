@@ -76,13 +76,13 @@ I find that strangely comforting and heavy at the same time. Human loyalty isn't
 
 ## Why people say yes too easily
 
-I don't believe most of the people who've broken their word to me sat down and planned it. That would almost be easier to understand. I think most broken promises start as an easy yes.
+I don't believe most of the people who've broken their word to me sat down and planned it. That would almost be easier to understand. I think most broken promises [start as an easy yes](/chapters/psychology/the-psychology-of-commitment-how-small-yeses-lead-to-big-ones).
 
 Reading psychology today, I recognised three things.
 
 The first is that a promise pays now and costs later. The moment you promise, you get the warm part: gratitude, closeness, the other person's face relaxing. The cost comes later, and someone else pays it, namely your future self. There's research by Hal Hershfield suggesting that people think about their future selves almost the way they think about strangers. Promising feels free, because in a way it's a stranger who has to keep it.
 
-The second is that people are bad at predicting what they'll actually do. Psychologists call it the planning fallacy. In one well-known study, only about 30% of students finished their senior thesis by the date they predicted. If people can't predict when they'll finish their own thesis, they can't predict whether they'll feel the same about you next year. Many promises are made sincerely by someone who simply trusted their future self too much.
+The second is that people are bad at predicting what they'll actually do. Psychologists call it the planning fallacy. In one well-known study, only about 30% of students finished their senior thesis by the date they predicted. If people can't predict when they'll finish their own thesis, they can't predict whether they'll [feel the same about you next year](/chapters/human/love-never-dies). Many promises are made sincerely by someone who simply trusted their future self too much.
 
 The third is the one that answers my question about intelligence. Being clever doesn't make people keep promises. It makes them better at explaining why they didn't. The psychologist Albert Bandura called this *moral disengagement*: the ways people quietly reframe what they did so they can still feel good about themselves. "It wasn't really a promise." "They'll be fine." "They changed first."
 

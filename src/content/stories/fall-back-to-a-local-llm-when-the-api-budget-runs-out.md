@@ -35,7 +35,7 @@ A budget fallback has the same shape. If the check returns "local" and the calle
 
 ## How Do You Wire the Switch?
 
-Put the budget check and the model choice in one function, and return which path ran. Ollama exposes an OpenAI-compatible endpoint under the `/v1/` path on local port 11434, and its docs say the API key is required but ignored, so a placeholder works ([Ollama docs](https://docs.ollama.com/api/openai-compatibility)).
+Put [the budget check and the model choice](/chapters/building/llm-router-flip-flops-between-models-near-a-budget-limit) in one function, and return which path ran. Ollama exposes an OpenAI-compatible endpoint under the `/v1/` path on local port 11434, and its docs say the API key is required but ignored, so a placeholder works ([Ollama docs](https://docs.ollama.com/api/openai-compatibility)).
 
 ```python
 import os

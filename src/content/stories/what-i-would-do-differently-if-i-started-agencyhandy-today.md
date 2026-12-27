@@ -29,7 +29,7 @@ The same report found that companies which scaled at the right pace grew roughly
 
 > The market does not reward you for the features you shipped. It bills you for them, monthly, whether or not anyone logs in.
 
-If I started AgencyHandy today, the v1 would embarrass me a little. A clean client portal, order intake, and invoicing. That's it. The version I actually shipped had a service catalog, team roles, a help-desk module, and a half-built CRM, because a feature-complete product felt responsible. It wasn't responsible. It was four extra months of burn defending surface area no one had paid to validate.
+If I started AgencyHandy today, the v1 would embarrass me a little. [A clean client portal](/chapters/building/share-a-client-portal-link-without-creating-an-account), order intake, and invoicing. That's it. The version I actually shipped had a service catalog, team roles, a help-desk module, and a half-built CRM, because a feature-complete product felt responsible. It wasn't responsible. It was four extra months of burn defending surface area no one had paid to validate.
 
 ## Why do experienced founders still underprice their SaaS?
 

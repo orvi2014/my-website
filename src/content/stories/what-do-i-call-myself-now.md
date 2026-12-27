@@ -63,7 +63,7 @@ The identity question this raises is real: what do I call myself?
 
 *Operator* is too passive: someone who runs a machine someone else built. *Vibe coder*, [Andrej Karpathy's term](https://x.com/karpathy/status/1886192184808149383) for AI-first development, captures the spirit of it: describe intent, let the model handle implementation. But I am doing something more deliberate than vibing.
 
-*Orchestrator* is closest. An orchestrator does not play every instrument. They hold the whole in their head and direct each part toward the shape it needs to become. They intervene when something goes wrong. They make the calls that require taste, not just correctness.
+[*Orchestrator* is closest](/chapters/ai-automation/the-new-job-titles-ai-is-creating-not-just-destroying). An orchestrator does not play every instrument. They hold the whole in their head and direct each part toward the shape it needs to become. They intervene when something goes wrong. They make the calls that require taste, not just correctness.
 
 That is what this work actually feels like. The hard part is not prompting. The hard part is knowing: knowing what the system needs, knowing when the output is subtly wrong, knowing which decision requires your judgment and which can be delegated. You develop this knowing by having done the work the long way first. There is no shortcut to it.
 
@@ -97,7 +97,7 @@ I want to say something carefully here because I think it matters.
 
 The frustrated afternoons with StackOverflow. The wrong library choices and living with their consequences. The slow building of intuition through mistakes that cost me real time. I did not enjoy any of it. But something was being built inside it that I did not recognise as valuable until I started working without it.
 
-My concern for developers who start today is not that AI will take their jobs. It is that skipping the friction might mean skipping what the friction was building. Not the syntax. I am happy to never memorise syntax again. But the [judgment underneath the syntax](/chapters/ai-automation/what-the-ai-agent-still-cannot-replace-about-a-senior-developer). The feel for when a system is fragile. The instinct that something is wrong before you can explain why.
+My concern for developers who start today is not that [AI will take their jobs](/chapters/future/which-jobs-will-still-exist-in-2040-my-honest-guess). It is that skipping the friction might mean skipping what the friction was building. Not the syntax. I am happy to never memorise syntax again. But the [judgment underneath the syntax](/chapters/ai-automation/what-the-ai-agent-still-cannot-replace-about-a-senior-developer). The feel for when a system is fragile. The instinct that something is wrong before you can explain why.
 
 That instinct was built in the years when there was no other way to work except slowly, sometimes badly, all the way through.
 

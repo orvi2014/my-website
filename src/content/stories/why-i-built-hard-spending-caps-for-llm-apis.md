@@ -84,7 +84,7 @@ guard.record({ /* actual token counts from the response */ })
 
 The README's minimal example shows the end-user field; it does not show how a run is identified, so check the docs at noburn.dev/docs for the per-run parameter before relying on it.
 
-The two calls do different jobs. `check` works from estimated tokens, because the request has not been sent yet, so it can only predict what the call will cost. `record` meters actual spend, from the token counts of the completed call. The per-run cap is therefore only as accurate as its estimates, and the check can allow a call that the recorded spend later shows would have crossed the limit.
+The two calls do different jobs. `check` works from estimated tokens, because the request has not been sent yet, so it can only predict what the call will cost. `record` [meters actual spend](/chapters/building/float-vs-decimal-for-llm-cost-tracking-in-python), from the token counts of the completed call. The per-run cap is therefore only as accurate as its estimates, and the check can allow a call that the recorded spend later shows would have crossed the limit.
 
 That gap is an open problem. An estimate can be lower than what the call really uses. Reconciling the predicted figure with the metered one inside a single run is the part of the design I consider unsolved, and it is the first thing to test against your own workload.
 

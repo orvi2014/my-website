@@ -67,7 +67,7 @@ The thing that crystallized it was a specific conversation with a friend I hadn'
 
 That contrast was diagnostic. The busy version of my life had very little of that in it.
 
-I later learned how ordinary both of those blanknesses are. Gallup's *State of the Global Workplace* report found that only 21% of employees worldwide were engaged in their work in 2024, which means roughly four in five people are showing up, producing, and feeling some version of that post-sprint nothing.[^10] And the half-listening has a number too: when Harvard psychologists Matthew Killingsworth and Daniel Gilbert sampled 2,250 adults at random moments through the day, people's minds were somewhere other than what they were doing 46.9% of the time, and they were reliably less happy in those moments than when they were paying attention.[^11] A full calendar is not evidence of a full life.
+I later learned how ordinary both of those blanknesses are. Gallup's *State of the Global Workplace* report found that only 21% of employees worldwide were engaged in their work in 2024, which means roughly four in five people are showing up, producing, and feeling some version of that post-sprint nothing.[^10] And the half-listening has a number too: when Harvard psychologists Matthew Killingsworth and Daniel Gilbert sampled 2,250 adults at random moments through the day, people's minds were [somewhere other than what they were doing](/chapters/philosophy/the-time-paradox-why-we-are-terrible-at-valuing-the-present) 46.9% of the time, and they were reliably less happy in those moments than when they were paying attention.[^11] A full calendar is not evidence of a full life.
 
 ## How do you stop using busyness to avoid your feelings?
 

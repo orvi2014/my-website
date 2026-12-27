@@ -75,7 +75,7 @@ async def run_batch(calls):
     return [{"type": "tool_result", "tool_use_id": o.tool_use_id, "content": o.content, "is_error": o.is_error} for o in outcomes]
 ```
 
-The wrapper does not handle a call that hangs, because gather waits for every call. Put a timeout inside the `try`, for example `asyncio.wait_for(dispatch(call.name, call.input), timeout=30)`, so a timeout also becomes an error result. A timed-out write may still have gone through, so say that in the error text.
+The wrapper does not handle [a call that hangs](/chapters/ai-agents/ai-agent-hangs-on-an-interactive-prompt-in-a-shell-command), because gather waits for every call. Put a timeout inside the `try`, for example `asyncio.wait_for(dispatch(call.name, call.input), timeout=30)`, so a timeout also becomes an error result. A timed-out write may still have gone through, so say that in the error text.
 
 | Pattern | One call raises | Sibling results | Model learns about siblings |
 |---|---|---|---|

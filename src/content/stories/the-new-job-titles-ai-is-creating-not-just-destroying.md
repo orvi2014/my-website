@@ -91,13 +91,13 @@ This doesn't mean everyone benefits. It means the people who adapt their skill s
 
 Yes for many of them, especially evaluation and RAG contract work, but geography still limits the senior, high-trust roles. It matters less than it used to and more than the optimists want to admit. This is the question I think about most honestly, because the people asking me about this are mostly in Dhaka, Nairobi, Manila, not in San Francisco.
 
-Remote work normalization means an AI evaluator in Dhaka can genuinely work for a company in London. The RAG engineer doing contract work from Nairobi is real, not hypothetical. But the high-trust, high-judgment roles, the ones that compound into careers rather than gig income, still tend to cluster around networks, and those networks remain geographically concentrated.
+[Remote work normalization](/chapters/future/what-cities-become-when-remote-work-is-the-default) means an AI evaluator in Dhaka can genuinely work for a company in London. The RAG engineer doing contract work from Nairobi is real, not hypothetical. But the high-trust, high-judgment roles, the ones that compound into careers rather than gig income, still tend to cluster around networks, and those networks remain geographically concentrated.
 
 What I've observed is that the path in from the periphery almost always runs through demonstrable work. Not credentials, not institutional prestige, but actual shipped products, actual public evaluations, actual open-source contributions to AI tooling. The barrier to producing that kind of portfolio has dropped enough that it's genuinely possible without institutional access. Whether it's sufficient to overcome network gaps is a different and harder question.
 
 ## Which of these roles are here to stay?
 
-Not all of them. The durable roles are the ones tied to oversight, trust, and domain expertise: AI red teamers, AI evaluators, and human-AI interaction designers. "Prompt Engineer" as a standalone title is already being absorbed into every other role, the same way "knows how to use Google" stopped being a distinguishing skill on a resume.
+Not all of them. The [durable roles](/chapters/future/which-jobs-will-still-exist-in-2040-my-honest-guess) are the ones tied to oversight, trust, and domain expertise: AI red teamers, AI evaluators, and human-AI interaction designers. "Prompt Engineer" as a standalone title is already being absorbed into every other role, the same way "knows how to use Google" stopped being a distinguishing skill on a resume.
 
 Red teamers aren't going away as long as AI systems are deployed in contexts where getting it wrong carries legal or physical consequences. That's a large and growing list of contexts. AI evaluators will evolve, but the function of applying human judgment to model outputs isn't going to disappear, because the cost of not doing it is too high for the companies that get it wrong publicly.
 

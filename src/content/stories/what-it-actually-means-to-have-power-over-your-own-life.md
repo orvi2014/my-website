@@ -49,7 +49,7 @@ The absence of agency doesn't announce itself clearly. It can present as reasona
 
 The tell is a specific feeling: not relief when a decision gets made, but relief when someone else makes it for you. That's the signal. The thing that was supposed to feel like pressure lifting instead feels like escape.
 
-Growing up in Dhaka and later building products from there, the outside world had very clear ideas about what the right trajectory was supposed to look like. Move somewhere. Join something established. Build credibility in the approved sequence. None of those ideas were wrong exactly. But they also weren't mine. Distinguishing between "this is the correct advice" and "this is advice I'm taking because I don't trust my own read" took longer than I'd like to admit.
+[Growing up in Dhaka](/chapters/philosophy/moral-luck-why-where-you-were-born-shapes-who-you-become) and later building products from there, the outside world had very clear ideas about what the right trajectory was supposed to look like. Move somewhere. Join something established. Build credibility in the approved sequence. None of those ideas were wrong exactly. But they also weren't mine. Distinguishing between "this is the correct advice" and "this is advice I'm taking because I don't trust my own read" took longer than I'd like to admit.
 
 ## What Does Real Agency Actually Look Like?
 

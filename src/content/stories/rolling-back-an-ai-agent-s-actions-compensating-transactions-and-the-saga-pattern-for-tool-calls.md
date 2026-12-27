@@ -15,7 +15,7 @@ Most of an AI agent's actions can't really be rolled back, and the saga pattern,
 
 Only some. A tool call can be compensated when its effects stay inside a system you control, or when they leave a visible trail that a counter-action can answer. Tool calls fall into three classes, and only the first two can be handled after the fact.
 
-Reversible calls can be undone by restoring state. A file write inside a checkpointed directory is rolled back by restoring the checkpoint. Compensable calls leave side effects others can see, so a counter-action answers them. A sent email gets a correction email, and a charge gets a refund. Irreversible calls cannot be answered afterward: a volume deletion, a public post already seen, or money already spent. The irreversible class should be blocked by scope or approval before the call runs, not compensated.
+Reversible calls can be undone by restoring state. A file write inside a checkpointed directory is rolled back by restoring the checkpoint. Compensable calls leave side effects others can see, so a counter-action answers them. A sent email gets a correction email, and [a charge gets a refund](/chapters/building/refund-llm-credits-after-a-failed-generation-ledger-design). Irreversible calls cannot be answered afterward: a volume deletion, a public post already seen, or money already spent. The irreversible class should be blocked by scope or approval before the call runs, not compensated.
 
 ## Can a Compensating Transaction Restore a Deleted Database?
 

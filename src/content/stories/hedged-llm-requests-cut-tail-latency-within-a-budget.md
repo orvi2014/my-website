@@ -25,7 +25,7 @@ The arithmetic is unkind. Take an illustrative API with a median time to first t
 
 The conventional approach is one call with a long timeout, then a retry when it expires. A stalled request costs the full timeout plus a new call, and the new call can stall too.
 
-Here are illustrative numbers, not measurements: a 4-second timeout, a 300 ms median, and a retry that completes at median speed. The stalled user waits about 4.3 seconds. A hedge that fires at a 1.2-second threshold returns in roughly 1.5 seconds, because the backup starts early and runs alongside the first call.
+Here are illustrative numbers, not measurements: a 4-second timeout, a 300 ms median, and a retry that completes at median speed. [The stalled user waits](/chapters/psychology/the-psychology-of-waiting-why-perceived-wait-time-is-the-only-wait-time-that-matters) about 4.3 seconds. A hedge that fires at a 1.2-second threshold returns in roughly 1.5 seconds, because the backup starts early and runs alongside the first call.
 
 The second hidden cost is the one teams pay to avoid hedging. They move all traffic to a faster, pricier model tier, paying the premium on every call to fix a small slow fraction. A hedge charges the extra only on the slow calls. Choosing a model by deadline is a separate decision, covered in [routing LLM requests by latency budget](https://www.robatdasorvi.com/chapters/building/route-llm-requests-by-latency-budget-not-just-cost).
 
