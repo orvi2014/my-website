@@ -59,7 +59,7 @@ Anthropic's current vision docs count an image as ⌈width/28⌉ × ⌈height/28
 
 Two reports show the size of the gap. Claude Code issue #31208 (2026) describes roughly 15,000–25,000 tokens per base64 image, against about 1,600 natively. In a LibreChat discussion opened in October 2025, one commenter reported in March 2026 about 214,000 text tokens for an image that should cost about 1,200, and traced it to LibreChat code that turned the message history, image data included, into plain text. The commenter limited the bug to thinking-enabled models that call a tool without first producing a thinking block, and the maintainer replied with a fix in danny-avila/agents PR #71 ([LibreChat discussion #9961](https://github.com/danny-avila/LibreChat/discussions/9961)).
 
-## So why does base64 still look like the safe choice?
+## Base64 in transit still needs a native image block
 
 Base64 needs no second network hop. It looks self-contained and portable. That's true for transport and false for the model, because self-contained bytes still need a native block to reach it.
 
@@ -73,7 +73,7 @@ The best case for URLs is real. They're small, they keep the request payload sma
 
 URLs carry their own risks. A signed URL can also expire mid-run, which is the stale-reference problem covered in [API Pagination Cursor Expired Mid-Run in an Agent Tool](https://www.robatdasorvi.com/chapters/ai-automation/api-pagination-cursor-expired-mid-run-in-an-agent-tool).
 
-## Which path actually reaches the model?
+## What the model receives on each client path
 
 Only a native image block that the client maps reaches the model as a picture. The other paths deliver text instead of the picture, or the picture plus a duplicate of it as text.
 
@@ -88,13 +88,13 @@ Only a native image block that the client maps reaches the model as a picture. T
 
 In #70280, the reporter found that FastMCP copied the image into structuredContent because the tool had a return type annotation. Setting structured_output=False on that tool stopped the duplicate text, and the image still rendered. Both #31208 and #70280 were closed as not planned, so readers should not assume a fix shipped.
 
-## What can the failure data not see?
+## Test end to end for silent image substitution
 
 Bug trackers only record failures someone noticed and filed. They can't count silent substitution, and they can't tell you whether the model read the picture correctly. The token counts from bug reports are individual reporters' figures, not controlled benchmarks.
 
 Silent substitution matters most, because it may raise no error at all. A tool can return an image, a client can swap it for text, and both sides finish without an error. The fault is not always in the client. In the original LibreChat post, the server had put the PNG inside a text block, and the maintainer pointed out that it should have been an image block.
 
-The sources contain no controlled benchmark of model accuracy on base64-as-text versus native images. Token counts tell you what you pay, not what the model understands. That gap changes the conclusion. Picking a carrier by token cost tests the wrong thing. The expensive failure can announce itself: #31208 and #70280 both quote a token-limit message. The cheap one, where a short line of text replaces the picture, can look like success in a log. The check that catches it is end to end: send an image whose answer only the picture can give, and fail the build when the model gets it wrong. I have seen the same pattern in my own X agent: for about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of its daily comment attempts, and every run logged success. This is the same silent-failure pattern as in [Agent Rule Conflicts: Why AI Pipelines Fail Silently](https://www.robatdasorvi.com/chapters/ai-automation/agent-rule-wars).
+The sources contain no controlled benchmark of model accuracy on base64-as-text versus native images. Token counts tell you what you pay, not what the model understands. That gap changes the conclusion. Picking a carrier by token cost tests the wrong thing. The expensive failure can announce itself: #31208 and #70280 both quote a token-limit message. The cheap one, where a short line of text replaces the picture, can look like success in a log. The check that catches it is end to end: send an image whose answer only the picture can give, and fail the build when the model gets it wrong. The broader problem of AI pipelines failing silently is covered in [Agent Rule Conflicts: Why AI Pipelines Fail Silently](https://www.robatdasorvi.com/chapters/ai-automation/agent-rule-wars).
 
 The sketch below is a canary test: each run draws a new random code into card.png, and the test asserts that the code appears in the reply. Keep the answer out of the filename, the tool name and any text block, or the model can pass without seeing the image. `render_code_card` and `agent.call_tool_returning_image` are placeholders for your own renderer and agent harness. The alphabet leaves out lookalike characters such as O and 0, so a misread is less likely to look like a missing image.
 
@@ -110,7 +110,7 @@ def test_tool_image_reaches_model(agent):
     )
 ```
 
-## Which should you use?
+## Choose the image source by layer and platform
 
 - MCP server: base64 in an image block.
 - Direct call to Anthropic's own Messages API with a hosted image: URL source in an image block. On Amazon Bedrock or Claude Models on Google Cloud (Google managed), use base64.

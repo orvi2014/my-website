@@ -21,15 +21,15 @@ When such a client sees `application/json`, it calls a JSON decoder. When it see
 
 Sometimes the API is behaving and the client's assumption is wrong. In May 2026 a developer reported that Shopify's Storefront API was returning HTML error pages with HTTP 200, then corrected the report to an empty body labeled `application/json`. Shopify staff said the cases they inspected were valid JSON responses and that the symptom most likely came from the client side. Their candidate causes included wrappers that parse a `text/html` CORS preflight as JSON, and clients that call a JSON parser on `multipart/mixed` responses to `@defer` queries. Their advice for both was to branch on the content type before parsing ([Shopify Community](https://community.shopify.dev/t/storefront-api-returning-html-error-pages-with-200-status-code/34041)).
 
-## Shouldn't a Robust Client Just Parse Anyway?
+## Reject Unknown Media Types Instead of Parsing Anyway
 
 Tolerance hides the change, and a hidden change is the expensive kind. The robustness principle, usually called Postel's law, says to be liberal in what you accept. Wikipedia credits the idea to Jon Postel's early TCP and IP specifications, and RFC 1122 restated it in 1989 ([Wikipedia](https://en.wikipedia.org/wiki/Robustness_principle)). Martin Thomson's 2018 draft of an Internet Architecture Board document, *The Harmful Consequences of the Robustness Principle* (later published as RFC 9413), argues that tolerant implementations let senders drift until the drift becomes the protocol ([IETF Datatracker](https://datatracker.ietf.org/doc/draft-iab-protocol-maintenance/00/)).
 
 Parsing anyway is the client's version of sniffing a file's type. It works until the guess is wrong. If you do choose to tolerate a known variant, add it to the accepted list on purpose and log it. An unknown media type should stop the run.
 
-## Didn't Browsers Already Learn This With MIME Sniffing?
+## What Browsers Learned From MIME Sniffing
 
-They did, and the fix arrived in stages. Browsers ignored declared types and sniffed the real format, because servers often sent the wrong label. That tolerance created MIME confusion attacks. Microsoft's IE8 introduced the `X-Content-Type-Options: nosniff` header to stop the browser from second-guessing the declared type. A 2008 post on the W3C list quoted the IE team on exactly that purpose ([W3C mailing list](https://lists.w3.org/Archives/Public/public-html/2008Sep/0084.html)). Fox-IT showed in 2012 that an uploaded `.zip` file could become a persistent XSS attack in Internet Explorer through MIME sniffing ([Fox-IT](https://blog.fox-it.com/2012/05/08/mime-sniffing-feature-or-vulnerability/)).
+Browsers learned this lesson, and the fix arrived in stages. Browsers ignored declared types and sniffed the real format, because servers often sent the wrong label. That tolerance created MIME confusion attacks. Microsoft's IE8 introduced the `X-Content-Type-Options: nosniff` header to stop the browser from second-guessing the declared type. A 2008 post on the W3C list quoted the IE team on exactly that purpose ([W3C mailing list](https://lists.w3.org/Archives/Public/public-html/2008Sep/0084.html)). Fox-IT showed in 2012 that an uploaded `.zip` file could become a persistent XSS attack in Internet Explorer through MIME sniffing ([Fox-IT](https://blog.fox-it.com/2012/05/08/mime-sniffing-feature-or-vulnerability/)).
 
 The parallel is direct. Browsers learned that a declared type is a contract only when the reader refuses to guess. API clients that try JSON first and fall back to text are sniffing too, and they do it in production code that holds your credentials.
 
@@ -39,11 +39,11 @@ Only where the vendor versions explicitly, and even then the version doesn't gua
 
 Not every API offers that. In the AEM case, Adobe never definitively identified the root cause. The inconsistent headers appeared around a run of maintenance releases, no documented change explained them, and the mitigation was to override the header at the CDN. Pinning covers the changes a vendor announces. It doesn't cover the ones the vendor can't explain.
 
-## Isn't This Too Rare to Build a Guard For?
+## A Cheap Guard Against a Silent Failure
 
-It's not rare enough to skip. The guard costs one comparison per response, and the failure it prevents can be silent. I've paid this cost in my own system, though not from a header. The long-form article lane in my X growth bot lost 8 of 20 generations to JSON parse errors, and each failure quietly burned a full 48-hour slot. The Telegram Skip button had the same shape: it did nothing for months, so every skipped item was counted as a timeout. Neither failure was a Content-Type problem. What they share with one is that nothing announced the failure.
+A Content-Type change is not rare enough to skip. The guard costs one comparison per response, and the failure it prevents can be silent.
 
-The NASA record makes the same case at higher stakes. The Mishap Investigation Board found that thruster data was reported in pound-force seconds instead of the newton-seconds the interface specification required, so the trajectory modeling underestimated the thrusters' effect by a factor of 4.45 ([Mishap Investigation Board Phase I Report, 1999](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf)). The spacecraft ended roughly 170 km closer to the planet than planned ([Physics Today](https://physicstoday.aip.org/news/mars-climate-orbiter-lost)). A unit check is the same kind of guard as a media-type check: a cheap assertion about something the data alone can't reveal.
+The NASA record shows what a missing check can cost. The Mishap Investigation Board found that thruster data was reported in pound-force seconds instead of the newton-seconds the interface specification required, so the trajectory modeling underestimated the thrusters' effect by a factor of 4.45 ([Mishap Investigation Board Phase I Report, 1999](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf)). The spacecraft ended roughly 170 km closer to the planet than planned ([Physics Today](https://physicstoday.aip.org/news/mars-climate-orbiter-lost)). A unit check is the same kind of guard as a media-type check: a cheap assertion about something the data alone can't reveal.
 
 ## Can a Schema Diff Catch This Instead?
 

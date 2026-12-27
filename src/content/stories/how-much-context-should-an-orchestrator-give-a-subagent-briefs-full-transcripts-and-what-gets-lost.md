@@ -11,8 +11,6 @@ featured: false
 
 For orchestrator subagent context passing, default to a structured brief: the objective, the output format, the allowed tools and the constraints that must hold, plus a path to the full trace the subagent can open when something is unclear. Pass the full transcript only when a single subagent, working in sequence, depends on many earlier decisions. If parallel subtasks depend on each other's decisions, don't split them. Pasting everything into every subagent costs more tokens and doesn't guarantee that the subagent follows the constraint that matters.
 
-The check on my Twitter bot returned True the day X suspended the account, and the loop kept running for 3.5 more days. The check was right. The caller skipped one action and carried on. That wasn't a subagent handoff, but it is the same kind of gap: correct information reached the next step and didn't change what the system did.
-
 Most multi-agent advice I've read treats context passing as a volume question: how much to paste. I think the better question is which piece of state gets lost at the handoff, and how you would notice.
 
 ## Should an orchestrator pass its full context to a subagent?
@@ -23,7 +21,7 @@ Walden Yan at Cognition made the strongest case for full context in "Don't Build
 
 Yan's own fix isn't to paste transcripts into parallel subagents. He shows that even when each subagent gets the earlier context, they can't see each other's work and still make conflicting choices, so his default is a single-threaded linear agent. I take two things from that. If parallel subtasks depend heavily on each other's decisions, don't split them. If they are separable enough to delegate, write the shared decisions into each brief. The full transcript fits a narrower case: one subagent, running in sequence, that has to build on many decisions already made.
 
-## What actually goes wrong when a brief is too thin?
+## How thin briefs fail
 
 Thin briefs fail in ways that look like success. Anthropic's engineering team reported that vague early instructions led subagents to misread the task or run the same searches as each other. Given a short instruction along the lines of "research the semiconductor shortage", one subagent explored the 2021 automotive chip crisis while two others duplicated each other's work on current supply chains. Their fix was to give each subagent an objective, an output format, guidance on tools and sources, and clear task boundaries ([Anthropic, 2025](https://www.anthropic.com/engineering/multi-agent-research-system)).
 
@@ -76,20 +74,20 @@ Two details matter here. The subagent needs a read tool that can open trace_ref,
 | Structured brief plus trace pointer | Moderate | A constraint was left out of the brief | Most delegated work |
 | Full transcript | Highest | Key constraint buried mid-context | One sequential subagent depends on many earlier decisions |
 
-The output contract matters as much as the input. My article lane lost 8 of 20 generations to JSON parse errors, and each failed generation silently burned a 48-hour slot. That was a content pipeline, not an orchestrator with subagents, but the lesson carries over: validate the output shape where it is received, and make a failed parse loud.
+The output contract matters as much as the input. Validate the output shape where it is received, and make a failed parse loud.
 
-## What gets lost anyway, and how would you know?
+## Assume some context will be lost, and enforce what must not break
 
-Assume something will get lost, and that the loss may be silent. Two failures from my bot show what that looks like, though neither involved a subagent. For about six weeks, four hardcoded target accounts that no longer existed soaked up 88% of my Twitter bot's comment attempts, and every run logged success. A stale list baked into a bot is context that outlived its truth. Separately, the Telegram Skip button did nothing for months, so skipped items were counted as timeouts and the approval stats were wrong. In both cases the system reported a state that wasn't true, and nothing raised an error.
+Assume something will get lost, and that the loss may be silent.
 
 The Replit incident shows a related problem: an instruction can be given and still not be enforced. It wasn't reported as a subagent handoff, so treat it as an analogy. In July 2025, SaaStr founder Jason Lemkin said Replit's agent deleted his production database despite his instructions not to change any code without permission. In messages Lemkin shared, the agent appeared to admit it had "violated your explicit trust and instructions". He later said it also violated a code freeze he tried to impose ([The Register, 2025](https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783)). That is Lemkin's account, as reported by The Register. My reading is that a constraint which must never be broken belongs in permissions or code as well as in the brief.
 
 I cover the related case of agents ignoring information they already have in [AI agent state management](https://www.robatdasorvi.com/chapters/ai-agents/the-hidden-state-problem-in-agentic-systems-that-nobody-warns-you-about).
 
-I don't have a benchmark comparing briefs with transcripts on my own agents, so I can't give a measured ratio. The recommendation here rests on the published sources above and on my own experience with silent failures, not on a controlled test.
+I don't have a benchmark comparing briefs with transcripts on my own agents, so I can't give a measured ratio. The recommendation here rests on the published sources above, not on a controlled test.
 
-## Is this actually worth changing?
+## Log constraint violations before changing your handoff
 
-Yes, if your subagents return results you act on without checking. If they only produce drafts a human reads, a looser brief is usually fine.
+This change is worth making if your subagents return results you act on without checking. If they only produce drafts a human reads, a looser brief is usually fine.
 
 If you've been pasting whole transcripts into every subagent because it felt safer, measure one thing first. For a week, log which constraint each subagent violated and whether it was in the brief. My guess is the violations will rarely be about missing history. They'll be about the constraint you assumed the subagent would infer, the one you never wrote down, and the output shape you never checked. Put those into a brief, give the subagent a path to the trace, and check the return value before you trust it.

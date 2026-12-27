@@ -25,11 +25,11 @@ Python requests keeps followed hops in `response.history` and the final address 
 
 The second wrong turn is to switch redirects off everywhere. That fixes the detection problem and creates two new ones. A same-host upgrade from HTTP to HTTPS now fails, and every legitimate vendor move breaks in a way that looks like a bug in your code. You've traded silent success for loud breakage. The version below also fails loudly, but only when the origin changes, and the error says why.
 
-## What does the comfortable default actually cost?
+## Four costs of following every redirect
 
 The comfortable default is to let the library follow every redirect and never look at the result. That default has four costs, and each is easier to miss than the risk it seems to avoid.
 
-The first is silent success. For about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of the daily comment attempts made by the X (Twitter) growth agent I built. Every run logged success. Nothing raised an error, because the bot was doing exactly what it was told, just against targets that had stopped existing. That wasn't a redirect, but the failure has the same shape: a redirected API call can return 200 from a host you never chose, and your code records a success.
+The first is silent success. A redirected API call can return 200 from a host you never chose, and your code records a success.
 
 The second is credentials on the wrong host. Redirect rules have had to be patched to protect secrets. curl's advisory for CVE-2018-1000007 says affected versions 6.0 through 7.57.0 could send a custom Authorization header to a different host after a redirect. The fix shipped in 7.58.0 on 24 January 2018 ([curl advisory](https://curl.se/docs/CVE-2018-1000007.html)). Python requests had the same class of problem. Before 2.20.0, it removed the Authorization header only when the hostname changed, so an HTTPS-to-HTTP downgrade on the same host still leaked it ([Red Hat, CVE-2018-18074](https://access.redhat.com/security/cve/CVE-2018-18074)). So your safety depends on the client version. It also depends on the header: these rules protect Authorization, so don't assume a key sent in a custom header such as `X-API-Key` gets the same treatment.
 
@@ -82,9 +82,9 @@ def get_guarded(url: str, headers: dict, max_hops: int = 3) -> requests.Response
 
 This sketch covers GET only; for writes, stop on any redirect rather than replaying the request.
 
-The check runs before the next request leaves, so the headers never reach the new host. The raise matters as much as the comparison. In my bot, the lockout check returned True, but the caller skipped the action and the loop kept running for 3.5 more days. An alert the caller can ignore doesn't guard anything, so this version fails the call instead of logging and carrying on.
+The check runs before the next request leaves, so the headers never reach the new host. The raise matters as much as the comparison. An alert the caller can ignore doesn't guard anything, so this version fails the call instead of logging and carrying on.
 
-## Isn't alerting on every redirect just noise?
+## Alert on host changes and log same-origin moves
 
 The counterargument is strong. Redirects are ordinary HTTP, a 301 is the vendor doing its job, and a team that gets paged for every hop will soon mute the channel. I take that seriously, which is why the check fires only on a scheme, host or port change. Same-origin moves get logged at warning level and nothing more. If an endpoint uses temporary cross-origin redirects by design, such as signed download links, handle it separately: allow that specific host and fetch the target without your API credentials.
 
@@ -92,7 +92,7 @@ I still think a host change deserves an alert. The sketch fails every call until
 
 [APIDiffGuard](https://apidiffguard.com), which I built, monitors API responses and detects schema drift. Its outbound fetches also re-validate redirects, but the docs list that as a security measure alongside blocking private hosts, not as a way to report that a vendor has moved. The distinction matters because a schema diff compares what comes back. If a new host serves a body with the same structure, there is no schema drift to find. The [schema-diffing approach to drift](https://www.robatdasorvi.com/chapters/building/api-snapshot-testing-vs-schema-diffing-for-drift) and the [way a renamed field gets detected](https://www.robatdasorvi.com/chapters/building/detect-a-renamed-api-field-instead-of-remove-plus-add) both look at the response body, so neither would flag a move that leaves the body unchanged.
 
-## What is still unresolved?
+## Gaps to cover: dead hosts, path changes and allowlist upkeep
 
 The check catches scheme, host and port changes that arrive as a redirect. It misses a vendor that shuts down the old host without redirecting, which shows up as DNS, connection or 4xx/5xx errors instead. It also logs and allows a same-host path change such as `/v1` to `/v2`, which can change behaviour without changing the origin. If that matters to you, compare the path prefix too.
 

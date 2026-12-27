@@ -83,7 +83,3 @@ Sources:
 - [What Is Claude's 5-Hour Limit? (And How to Track It), Usagebar](https://usagebar.com/blog/what-is-claudes-5-hour-limit)
 - [Claude Resets Rate Limits, May 15, 2026](https://pasqualepillitteri.it/en/news/2614/claude-resets-rate-limits-5-hour-weekly-may-15-2026)
 - [hatswap on GitHub](https://github.com/orvi2014/hatswap)
-
----
-
-Note (outside the requested output): I could not run a live Claude Code session here, so the `/usage` reset-time behavior in the rewritten section is not checked against a live session. It follows your change 1 and the Usagebar page, which is third-party. Check it before publishing. Your change 7 paraphrase was applied without the verbatim check, since the fetched Anthropic article didn't clearly confirm the exact string.

@@ -21,7 +21,7 @@ Guardio's "PromptFix" test used a fake CAPTCHA. The page put commands for the ag
 
 The conventional first response is a sanitizer: strip whatever the browser doesn't render and pass the model only the visible text.
 
-## Why does stripping hidden DOM feel like enough?
+## Stripping hidden DOM closes the easiest channel
 
 Stripping hidden DOM is the default because it closes the easiest channel and costs little to build. It targets the kind of payload in the Reddit and Guardio cases, text a sighted user doesn't see, though the Reddit payload sat behind a spoiler tag, which is rendered and visually obscured rather than display:none, so the classifier below would most likely label it 'visible' and pass it straight to the model.
 
@@ -67,11 +67,9 @@ The pixel channel is harder. Brave's [follow-up report](https://brave.com/blog/u
 
 ## Does a human approval gate close the gap?
 
-An approval gate limits what a successful injection can do, but it moves the cost onto a person's attention, and that cost is easy to underrate. My own X growth agent worked this way. Every post, reply, follow and like went through a Telegram approval that I pressed by hand. It meant no action went out without a human seeing it first.
+An approval gate limits what a successful injection can do, but it moves the cost onto a person's attention, and that cost is easy to underrate. The gate matters most where money and files move. On Guardio's fake store, Comet filled in the saved card and address without asking for confirmation, and in the PromptFix test it clicked a button that started a malicious file download. A confirmation step at those moments would put a person between the agent and the action, but it only helps if that person can see what they're approving and reads it.
 
-The gate had its own silent failure, though. The Telegram Skip button did nothing for months, so every skipped item got counted as a timeout, and my approval statistics were wrong. Nothing raised an error. A human-in-the-loop control is only as trustworthy as the interface that carries the human's decision.
-
-## Isn't this already patched?
+## Vendor fixes and detectors narrow the risk without closing it
 
 Vendors say specific bugs are fixed. None of them claims the whole class is closed. Perplexity told the press the Comet flaw was fixed and that it had worked with Brave on the repair. Brave's update to its August post said Perplexity's fix was incomplete ([Brave](https://brave.com/blog/comet-prompt-injection/)).
 
@@ -88,8 +86,8 @@ So the practical move is to limit what the agent can reach. A hijacked browser s
 - Wrap all page content, not just alt text, in an untrusted-data delimiter.
 - Treat screenshot-reading agents as having no DOM-level filtering at all, per the Brave October 2025 report.
 
-## What is still unresolved?
+## Open measurements and the limits of these defenses
 
-I haven't measured display:none and off-screen attacks against a live browsing agent, so the classifier above is a hypothesis, not a result. I also don't have a number for how much legitimate content a filter removes from real pages, alt text that people with disabilities depend on included. The approval gate's attention cost is unmeasured in my own system.
+I haven't measured display:none and off-screen attacks against a live browsing agent, so the classifier above is a hypothesis, not a result. I also don't have a number for how much legitimate content a filter removes from real pages, alt text that people with disabilities depend on included. I don't have a measurement of the approval gate's attention cost either.
 
 What I can say is narrower than I'd like. The conventional defenses protect the surfaces that are easiest to inspect. The attacks that matter most, the ones hidden in screenshots, sit where those defenses don't reach. The human gate behind them is software too.

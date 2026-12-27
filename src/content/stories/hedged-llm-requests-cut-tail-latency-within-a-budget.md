@@ -11,7 +11,7 @@ featured: false
 
 Hedged requests cut LLM API tail latency without doubling cost when the second call is sent only after the first passes its 85th-percentile time to first token, and the loser is cancelled. In a simulation on its own probe data, [Folkbench (2026)](https://folkbench.com/en/research/study-02-tail-latency) found that hedging across two different API relays at this trigger added about 15% extra requests and cut p99 latency by 73% to 77% on three models, from a baseline pinned at its 30-second timeout. I have not reproduced that result.
 
-The bill that shows up after a runaway agent loop is the failure everyone notices. Baar-Core started after one such loop, left running overnight, produced a $47 bill. The failure nobody notices is the slow reply: the one your p99 dashboard records and nobody files a ticket about.
+The bill that shows up after a runaway agent loop is the failure everyone notices. The failure nobody notices is the slow reply: the one your p99 dashboard records and nobody files a ticket about.
 
 ## Is hedging worth it for LLM API calls?
 
@@ -21,7 +21,7 @@ Dean and Barroso described hedging as one of the tail-tolerance techniques in "T
 
 The arithmetic is unkind. Take an illustrative API with a median time to first token of 300 ms and a p99 of 4 seconds. At 10,000 requests a day, about 100 of them take longer than 4 seconds, more than ten times the median.
 
-## What does the safe choice cost you?
+## The cost of one call with a timeout and retry
 
 The conventional approach is one call with a long timeout, then a retry when it expires. A stalled request costs the full timeout plus a new call, and the new call can stall too.
 
@@ -42,9 +42,9 @@ A p85 trigger adds about 15% extra requests while latency matches the window you
 
 The table makes the trigger's importance plain. Hedging immediately is the version that doubles your bill.
 
-## Doesn't a second request double the bill?
+## Percentile triggers and caps keep the bill from doubling
 
-Not in normal conditions, when the second request waits for a percentile trigger and a cap limits how many backups can fire. The stronger objection is that hedging adds load to the provider and makes the queue worse. The gRPC request-hedging guide addresses this directly: naive implementations "could add significant load," but you can get most of the latency reduction "while increasing load only modestly" ([gRPC, Request Hedging](https://grpc.io/docs/guides/request-hedging)). gRPC also supports throttling hedged RPCs to prevent server overload.
+A second request does not double the bill in normal conditions, when it waits for a percentile trigger and a cap limits how many backups can fire. The stronger objection is that hedging adds load to the provider and makes the queue worse. The gRPC request-hedging guide addresses this directly: naive implementations "could add significant load," but you can get most of the latency reduction "while increasing load only modestly" ([gRPC, Request Hedging](https://grpc.io/docs/guides/request-hedging)). gRPC also supports throttling hedged RPCs to prevent server overload.
 
 The trigger does most of the work. A backup fires only for requests already in the slowest 15%, so most traffic never sees a second call.
 
@@ -60,7 +60,7 @@ Where the backup goes matters as much as when. Folkbench found that after a tail
 
 Measure from a client that isn't saturated. arXiv:2605.24217 (2026) argues that Python's global interpreter lock can inflate measured time to first token and time per output token under high concurrency ([arXiv, benchmarking client model](https://arxiv.org/pdf/2605.24217)). A slow benchmark client can make a fast API look like a tail problem.
 
-## What does the code look like?
+## A Python hedged request with a budget gate
 
 Start the primary call, wait for the hedge delay, then start a backup only if a local budget gate allows it. When one call returns, cancel the other.
 
@@ -93,7 +93,7 @@ The gate is where the budget belongs, and it has to refuse the backup before any
 
 gRPC expresses the same policy declaratively. Its `hedgingDelay` sets when the next request is sent, and `maxAttempts` caps requests in flight, with values above 5 treated as 5 ([gRPC docs](https://grpc.io/docs/guides/request-hedging)). For streamed output, the race is decided at the first token, and the losing stream is cancelled there. The [budget-exhaustion stream stop pattern](https://www.robatdasorvi.com/chapters/building/stop-an-llm-stream-mid-response-when-the-budget-runs-out) covers how to close the stream cleanly.
 
-## What should you measure this week?
+## Measure seven days of latency before you hedge
 
 Record time to first token and total response time for every request for seven days, then compute p50, p85 and p99 for each. As a starting rule of thumb, not a published threshold, consider hedging when p99 is more than four times p50.
 

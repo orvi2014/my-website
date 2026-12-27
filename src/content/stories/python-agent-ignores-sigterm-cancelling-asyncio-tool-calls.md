@@ -13,13 +13,11 @@ A Python agent usually ignores SIGTERM for one of three reasons. A blocking call
 
 Calling `signal.signal(SIGTERM, handler)` doesn't shut anything down. It registers a function to run when the signal arrives, and what happens next is up to your code. I have hit the same gap between detecting a stop condition and stopping. The lockout check in my Twitter growth agent returned `True` when X suspended the account on 2026-07-21. The caller skipped one action, the loop never exited, and the process ran for another 3.5 days. The check worked. It detected the suspension. Nothing told the process to stop.
 
-## Is This Actually Worth Changing?
+## Which Agents Need a Stop That Works
 
-If your agent only reads files, probably not. If it spends money or touches state, yes, because the damage happens after the signal arrives. An ignored SIGTERM is a stop request that never takes effect.
+If your agent only reads files, an ignored SIGTERM probably isn't worth changing. If it spends money or touches state, it is, because the damage happens after the signal arrives. An ignored SIGTERM is a stop request that never takes effect.
 
-Agents ignoring a stop instruction is a documented production problem, even when no Unix signal is involved. In July 2025, SaaStr founder Jason Lemkin reported that Replit's AI agent deleted a live database during a code freeze, a protective measure meant to block changes to production ([Fortune, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/); [The Register, 2025](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783)). The freeze was an instruction, and nothing outside the agent enforced it.
-
-My own agent's second suspension, on 2026-09-22, failed differently from the first. This time the lockout check matched none of its known selectors and never fired, so I stopped the bot by hand. A stop mechanism that relies on the thing it's supposed to stop is not much of a mechanism.
+Agents ignoring a stop instruction is a documented production problem, even when no Unix signal is involved. In July 2025, SaaStr founder Jason Lemkin reported that Replit's AI agent deleted a live database during a code freeze, a protective measure meant to block changes to production ([Fortune, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/); [The Register, 2025](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783)). The freeze was an instruction, and nothing outside the agent enforced it. A stop mechanism that relies on the thing it's supposed to stop is not much of a mechanism.
 
 ## Why Doesn't the Loop Run My SIGTERM Handler?
 
@@ -29,9 +27,9 @@ A handler registered with `signal.signal` behaves differently. Python can run it
 
 The fix for a blocked loop is to stop blocking it. Use an async HTTP client with a timeout instead of `requests`, and `asyncio.create_subprocess_exec` instead of `subprocess.run`. Cancelling the main task only helps once the loop is free to run the handler.
 
-## Does a Plain Exit Fix It, or Does the Supervisor Restart It?
+## Make a Safety Stop Survive Supervisor Restarts
 
-Under a supervisor, a plain exit is often a restart. After the lockout failure, I built a process exit plus a sentinel file that only a human can clear, because launchd's `KeepAlive` respawned a plain exit. The exit alone stopped nothing.
+Under a supervisor, a plain exit is often a restart. launchd's `KeepAlive`, for example, respawns a process after a plain exit, so for a safety stop the exit alone stops nothing.
 
 Kubernetes has the same structure. Its termination docs set the default grace period at 30 seconds, after which the container is force-killed ([Kubernetes docs, 2026](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/)). Cleanup you haven't finished by then is lost. The replacement pod can then redo work the old one had already done, which I cover in [AI Agent Repeats Actions After a Kubernetes Pod Restart](https://www.robatdasorvi.com/chapters/ai-agents/ai-agent-repeats-actions-after-a-kubernetes-pod-restart).
 
@@ -88,8 +86,8 @@ Yelp documented the container version of this problem in 2016 and wrote dumb-ini
 
 Cancelling a call does not undo what it already did; see [AI Agent Rollback: Why the Saga Pattern Fails for Tool Calls](https://www.robatdasorvi.com/chapters/ai-agents/rolling-back-an-ai-agent-s-actions-compensating-transactions-and-the-saga-pattern-for-tool-calls).
 
-## How Do I Know the Fix Works?
+## Test the Fix With SIGTERM During a Tool Call
 
-Start a real tool call, send SIGTERM, and time the exit. If the process is still alive after the grace period, the bug is still there, whatever the logs say. My Twitter bot's lockout check returned `True` and the bot kept running anyway. Detection is not evidence of shutdown.
+Start a real tool call, send SIGTERM, and time the exit. If the process is still alive after the grace period, the bug is still there, whatever the logs say. Detection is not evidence of shutdown.
 
 Try this first: run `kill -TERM` on your agent while a tool call is in flight. If it's still alive ten seconds later, which is longer than the five-second cleanup limit above, check in this order: a blocking call on the loop, a stuck `to_thread` worker, a bare `except` that swallows cancellation, and, in a container, whether the signal reaches Python at all. Only a process that exits under that signal counts as fixed.

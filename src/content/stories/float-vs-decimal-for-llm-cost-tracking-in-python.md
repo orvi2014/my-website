@@ -15,7 +15,7 @@ The number most of us type as `0.1` is not `0.1` once it becomes a float. The 64
 
 The belief this post is about is the common one: a float is close enough for money, and the errors are too small to matter. Both halves are partly true, which is why the belief has lasted. The trouble is where the errors land.
 
-## Where does the error enter the ledger?
+## The error enters the ledger at the price
 
 It enters at the price, before any sum runs, and summing doesn't average it out. The textbook example, adding `0.1` ten times, now depends on how you add. A plain `+=` loop gives `0.9999999999999999`. Since Python 3.12, the built-in `sum([0.1] * 10)` returns `1.0`, because `sum()` switched to Neumaier compensated summation ([Python 3.12 what's new](https://docs.python.org/3/whatsnew/3.12.html)). A cost tracker adds one call at a time with `+=`, so it doesn't get that correction.
 
@@ -40,9 +40,9 @@ That's the strongest case for floats, and it holds up as far as it goes. Nobody 
 
 It stops being noise once the number is compared instead of displayed. A gate doesn't report a total. It answers a yes-or-no question at a boundary, and at a boundary a fraction of a nanodollar can flip the answer.
 
-## Does a float budget check ever pick the wrong answer?
+## A float budget check can pick the wrong answer
 
-Yes. Adding `0.1` three times against a `0.30` budget trips a float gate and passes a `Decimal` gate. That's a wrong decision, not a rounding artifact.
+Adding `0.1` three times against a `0.30` budget trips a float gate and passes a `Decimal` gate. That's a wrong decision, not a rounding artifact.
 
 ```python
 spent = 0.0
@@ -59,13 +59,13 @@ print(s, s > Decimal("0.30"))      # 0.3 False
 
 The float gate refuses a call the budget allows. The error can also go the other way. Add `0.1` ten times in a loop and the float total is `0.9999999999999999`, so a stop check written as `spent >= 1.0` returns `False` and lets an eleventh call through. Either way the error is silent. Nothing raises, and the log shows a normal-looking decision.
 
-Baar-Core's design, as its README describes it, runs the budget check locally before any request leaves the machine, and raises `BudgetExhausted` when the estimate exceeds what's left. That check is the kind of comparison this post is about. The README's motivating case was an agent loop left running overnight that produced a $47 bill. That was a missing ceiling, not a rounding problem. Even a float ceiling would have stopped that loop. Exactness decides what happens on the last call before the limit.
+Baar-Core's design, as its README describes it, runs the budget check locally before any request leaves the machine, and raises `BudgetExhausted` when the estimate exceeds what's left. That check is the kind of comparison this post is about. A missing ceiling and a rounding problem are different failures. Even a float ceiling stops a runaway loop. Exactness decides what happens on the last call before the limit.
 
 The same budget-gating logic applies per request and per session, which I wrote up in [Per-Request vs Per-Session LLM Budgets in an Agent Loop](https://www.robatdasorvi.com/chapters/building/per-request-vs-per-session-llm-budgets-in-an-agent-loop).
 
-## Isn't Decimal too slow for every call?
+## Decimal is fast enough for every call
 
-No. On a recent CPython, a `Decimal` addition takes tens of nanoseconds, a few times longer than a float addition. You can check it on your own machine with `timeit`. Either way, the gap disappears next to a network call to a model provider. The historical objection was fair: before Python 3.3, `decimal` was pure Python. Python 3.3 (2012) added a C implementation based on libmpdec, which removed most of the penalty ([Python 3.3 what's new](https://docs.python.org/3/whatsnew/3.3.html)).
+On a recent CPython, a `Decimal` addition takes tens of nanoseconds, a few times longer than a float addition. You can check it on your own machine with `timeit`. Either way, the gap disappears next to a network call to a model provider. The historical objection was fair: before Python 3.3, `decimal` was pure Python. Python 3.3 (2012) added a C implementation based on libmpdec, which removed most of the penalty ([Python 3.3 what's new](https://docs.python.org/3/whatsnew/3.3.html)).
 
 The defaults are a context precision of 28 significant digits and ROUND_HALF_EVEN rounding ([Python docs, decimal module](https://docs.python.org/3/library/decimal.html)), and they suit money fine. The one trap is the constructor. `Decimal(0.1)` faithfully preserves the float's binary error, the 55-digit expansion above. Always pass a string.
 
@@ -111,4 +111,4 @@ class CostGate:
 
 The sketch is minimal on purpose. It doesn't handle concurrent callers. A production gate would need that, and currency conversion too if it bills in more than one currency. It also takes the token count as given. Before a call, the output length is only an estimate, and that error is usually far larger than any float rounding. `Decimal` makes the arithmetic exact, not the estimate.
 
-A float version of this gate would pass most tests and fail only when the total lands exactly on the limit, so write that test: three calls at `0.1` against a budget of `0.30` should all be allowed. The $47 bill was never a decimal problem. What stops that kind of bill is a ceiling that runs before the call goes out. `Decimal` makes that ceiling land exactly where you set it. For a per-user version of the same ceiling, see [Cap LLM Spend per End User in a Multi-Tenant SaaS App](https://www.robatdasorvi.com/chapters/building/cap-llm-spend-per-end-user-in-a-multi-tenant-saas-app).
+A float version of this gate would pass most tests and fail only when the total lands exactly on the limit, so write that test: three calls at `0.1` against a budget of `0.30` should all be allowed. What stops a runaway bill is a ceiling that runs before the call goes out. `Decimal` makes that ceiling land exactly where you set it. For a per-user version of the same ceiling, see [Cap LLM Spend per End User in a Multi-Tenant SaaS App](https://www.robatdasorvi.com/chapters/building/cap-llm-spend-per-end-user-in-a-multi-tenant-saas-app).

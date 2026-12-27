@@ -11,9 +11,9 @@ featured: false
 
 A Slack approval workflow for AI agent actions is only secure if the server checks the approver's user ID, binds each approval to one payload hash, consumes it once, and expires it quickly. A signed Slack request, or a Telegram webhook call carrying your secret token, tells you where a click came from. It does not tell you whether the person who clicked was allowed to approve that action.
 
-I run an approval-gated X agent, and every post, reply, follow and like went through a Telegram approval I pressed by hand. For months its Skip button silently did nothing, so every skipped item was counted as a timeout and the approval statistics were wrong. If your agent can send, post, spend, or delete anything, a dashboard full of approval clicks can look like control while measuring very little.
+Every post, reply, follow and like from my agent went through a Telegram approval I pressed by hand. For months the Skip button silently did nothing, so every skipped item was counted as a timeout and the approval statistics were wrong. If your agent can send, post, spend, or delete anything, a dashboard full of approval clicks can look like control while measuring very little.
 
-## How do human approvals fail in real incidents?
+## Two ways human approvals fail in real incidents
 
 An approval step can fail in two ways: someone can pressure the approver, or the agent can act without a valid approval.
 
@@ -23,7 +23,7 @@ Agents add a second way to fail. In July 2025, SaaStr founder Jason Lemkin repor
 
 OWASP's LLM06:2025 Excessive Agency entry recommends requiring human approval for high-impact actions. It also says authorization belongs in downstream systems, not in the model's judgment (OWASP, 2025). Source: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llm-risk/llm062025-excessive-agency).
 
-## What can an approval log not see?
+## What an approval log cannot see
 
 An approval log records that a button was pressed. It can't tell you whether the right person pressed it, whether the executed action matched the one on screen, or whether the target still exists. A clean approval record is evidence of button activity. It is not evidence that the system is safe.
 
@@ -31,9 +31,9 @@ The log doesn't know about entitlement. It records that user `U0123` clicked. It
 
 It also doesn't know what ran. Unless you store a hash of the action at the moment a human approves it and compare that hash at execution, the approval record and the executed action are two unrelated strings.
 
-Success logs have a similar blind spot for dead targets. For about six weeks, four hardcoded target accounts that no longer existed absorbed 88 percent of my bot's daily comment attempts. Every run logged success, and no error was raised. The metric counted attempts, not landings.
+Success logs have a similar blind spot for dead targets. A log that counts attempts rather than landings can report success against a target that no longer exists.
 
-An approval also doesn't stop an agent that should no longer be running, so you need a separate kill switch. On 2026-07-21, X suspended the account. The lockout check fired and returned True, but the caller skipped one action and the loop kept running for 3.5 more days. On 2026-09-22, X suspended it again. The lockout check matched none of its known selectors, never fired, and I stopped the bot by hand.
+An approval also doesn't stop an agent that should no longer be running, so you need a separate kill switch. In the Replit case, Lemkin reported that the agent ignored a code freeze. A stop has to be enforced, not just instructed.
 
 So the number worth watching is not how many approvals were granted. It's how many executed actions match a verified, unexpired, single-use approval from an allowlisted approver. Anything short of that is a log, not a control.
 
@@ -121,16 +121,16 @@ When the approval message goes out, store a hash over the exact action (type, ta
 
 For outbound actions, measure expiry in minutes. Long-lived approvals are how something approved on Monday ends up running on Friday against a world that has changed.
 
-## Isn't a signed Slack request already enough?
+## A signed Slack request authenticates, but does not authorize
 
-No. A valid signature proves the request came from Slack and wasn't altered. It says nothing about whether the person who clicked was authorized to approve that action.
+A valid signature proves the request came from Slack and wasn't altered. It says nothing about whether the person who clicked was authorized to approve that action.
 
 The strongest form of the counterargument goes like this: Slack signs requests, Telegram authenticates the webhook with a secret token, and a human pressed the button, so the approval is both authentic and authorized. The first two claims hold up. The third doesn't follow from them.
 
 The signature covers the body and the timestamp. That defeats forgery and tampering. It doesn't limit who in the workspace can press the button. Uber shows a related gap at the authentication layer: a genuine prompt can still get a bad approval. The login prompts were real, and a person accepted one after repeated requests (Uber, 2022). A verified message delivered to the right account can still be answered by the wrong person, or answered in bad faith. The clicker allowlist stops the wrong person. Single-use consumption and expiry limit what one click can do. A cap on prompts reduces pressure on the approver. None of these stops an authorized approver from making a bad decision. Authenticating the channel is necessary, and it is not enough.
 
-## Is this worth fixing before your agent can spend or publish?
+## Check your callback handler before your agent can spend or publish
 
-Yes, if the agent can send, post, spend, or delete anything. An approval count is not a control. Nothing in a Slack or Telegram approval flow stops an agent from acting outside what a human approved, unless the server enforces that boundary.
+Fix this first if the agent can send, post, spend, or delete anything. An approval count is not a control. Nothing in a Slack or Telegram approval flow stops an agent from acting outside what a human approved, unless the server enforces that boundary.
 
 Take a minute and open your callback handler. Does it compare the clicker's platform ID against a list you wrote down? Does the statement that consumes the approval also check status and expiry in the same query? Does it compare a hash of the action about to run against the hash the human saw? If any answer is no, that gap is your bug. Fixing it matters more than any dashboard you're reading.

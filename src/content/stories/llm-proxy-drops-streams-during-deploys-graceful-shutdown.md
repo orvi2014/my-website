@@ -11,7 +11,7 @@ featured: false
 
 A deploy cuts off streaming requests on an LLM proxy because the orchestrator sends SIGTERM and the process exits, closing sockets mid-response. The fix is to stop accepting new work, drain in-flight streams for a grace period sized to your longest generation, and persist output so a dropped stream can resume.
 
-On 2026-07-21, X suspended the account my bot was running. The lockout check returned True, but the caller skipped one action and the loop kept running for 3.5 more days. The signal was detected; it just never stopped the process. A proxy deploy fails in the opposite direction: the signal stops the process, but nothing accounts for the streams still open. In both cases, receiving the signal is not the same as handling it.
+In a proxy deploy, the signal stops the process, but nothing accounts for the streams still open. Receiving the signal is not the same as handling it.
 
 ## Why does a deploy cut off a streaming LLM response?
 
@@ -21,9 +21,9 @@ The timer is the wrong clock for this workload. A [2025 arXiv study on output-le
 
 A 30-second default is generous for a request that finishes in milliseconds and too short for a response that streams for two minutes.
 
-## Isn't draining with a longer grace period enough?
+## Where a longer drain falls short for LLM streams
 
-For short streams, mostly yes. Draining with a longer grace period is the standard fix. The recipe is to handle SIGTERM, fail the readiness probe so the load balancer stops routing new work, let in-flight requests finish, and raise the grace period so they have time to. Envoy's shutdown manager follows this pattern, with a [60-second default drain timeout](https://gateway.envoyproxy.io/docs/tasks/operations/graceful-shutdown) in Envoy Gateway. AWS's classic load balancer defaults to [300 seconds of connection draining](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html) and force-closes whatever remains at the limit.
+For short streams, draining mostly works. Draining with a longer grace period is the standard fix. The recipe is to handle SIGTERM, fail the readiness probe so the load balancer stops routing new work, let in-flight requests finish, and raise the grace period so they have time to. Envoy's shutdown manager follows this pattern, with a [60-second default drain timeout](https://gateway.envoyproxy.io/docs/tasks/operations/graceful-shutdown) in Envoy Gateway. AWS's classic load balancer defaults to [300 seconds of connection draining](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html) and force-closes whatever remains at the limit.
 
 That recipe is incomplete for LLM traffic, for three reasons.
 
@@ -62,9 +62,9 @@ The preStop sleep counts against the grace period, so this pod has about 175 sec
 
 The three-minute cutoff is my judgment about tolerable deploy time, not a published standard.
 
-## What should the drain code actually do?
+## Drain in-flight streams with a deadline, then exit
 
-It should flip readiness, reject new streams, wait on the in-flight count with a deadline, and then exit. The mistake to avoid is waiting on a bare counter. A handler that never decrements leaves the process alive until SIGKILL arrives.
+The drain code should flip readiness, reject new streams, wait on the in-flight count with a deadline, and then exit. The mistake to avoid is waiting on a bare counter. A handler that never decrements leaves the process alive until SIGKILL arrives.
 
 ```python
 import asyncio
@@ -130,7 +130,7 @@ asyncio.run(main())
 
 `start_server` and `server.close` stand in for your framework's own calls. Some servers, including Uvicorn, install their own SIGTERM handler, so hook the drain into their shutdown path instead of registering a second handler. The readiness endpoint should return 503 whenever `drainer.draining` is true, and the `RuntimeError` from `begin()` should be mapped to a 503 so the client can retry.
 
-The return value matters. The code logs it on every deploy because it is your count of streams still open when the deadline hit. Do not wait for the deadline to save output: write each chunk to the store as it arrives. A drain that finishes but never exits the process is the lockout check again: the signal was detected and nothing stopped.
+The return value matters. The code logs it on every deploy because it is your count of streams still open when the deadline hit. Do not wait for the deadline to save output: write each chunk to the store as it arrives. A drain that finishes but never exits the process has still not handled the signal.
 
 ## What does the client see when the stream dies?
 
@@ -138,10 +138,10 @@ A connection error, a 200 response whose body ends early, or an in-stream error 
 
 A deploy is not the only reason a stream ends early. [Stopping a stream when the budget runs out](https://www.robatdasorvi.com/chapters/building/stop-an-llm-stream-mid-response-when-the-budget-runs-out) is a deliberate cutoff, so send a distinct terminal event for it and the client will not retry it as a failure.
 
-## Will stream resume become the default?
+## My prediction: stream resume becomes the default
 
 I'd bet on it within two years. I expect major LLM gateways to document resuming a stream from a chunk offset, with drain timeouts moved to a legacy section. That is a prediction, not something the sources above establish.
 
-## Where does noburn fit?
+## noburn checks spend before a stream exists
 
 I build [noburn](https://noburn.dev), a pre-flight spending cap for LLM calls, and it is deliberately not a proxy. Its check runs in your own code before the provider request exists, so there's no relayed stream for a deploy to drop. That's a design choice with a cost: the stream-handling problem stays with the proxy you already run.

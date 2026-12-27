@@ -56,19 +56,19 @@ function serializeOrder(order: Order, lines: LineRow[]) {
 | Lookup by ID | Object | One identity, one resource |
 | Legacy XML with unknown repetition | Array, set at the parser (`TreatAsArray`, `explicitArray`, `json:Array`) | The converter cannot know the cardinality |
 
-## Isn't This Just a Badly Written Serializer?
+## Count-Based Inference Is a Design Flaw That JSON:API Ruled Out
 
-No. Count-based inference is the default in Apigee's XMLToJSON policy and in PHP's SimpleXML-to-json_encode path, and it is one config flag away in xml2js. The bug is in the design of the inference, and JSON:API settled the question for its own format in v1.0.
+Count-based inference is the default in Apigee's XMLToJSON policy and in PHP's SimpleXML-to-json_encode path, and it is one config flag away in xml2js. The bug is in the design of the inference, and JSON:API settled the question for its own format in v1.0.
 
 JSON:API v1.0 says a logical collection must be represented as an array, even when it holds one item or none ([JSON:API v1.0 archived spec](https://jsonapi.org/format/1.0)). The rule is old, and the reasoning is written down. Teams that ignore it are making a choice, usually without noticing they've made one.
 
-## Doesn't JSON Schema Already Catch This?
+## Does JSON Schema Reject an Object Where an Array Is Expected?
 
 Only if you write `"type": "array"` explicitly. The `items` keyword constrains array instances and says nothing about a value that isn't an array. A schema with only `items` will accept a bare object without complaint ([JSON Schema, array reference](https://json-schema.org/understanding-json-schema/reference/array)). The validator passes, the test passes, and the consumer gets the exact shape the contract was supposed to forbid.
 
 That's why the schema above sets `type` on the `items` property itself. A schema that passes the wrong shape gives you confidence you haven't earned. Shape checks also have to separate real type changes from noise; [JSON API Response Diff: How to Ignore Dynamic Fields Safely](https://www.robatdasorvi.com/chapters/building/cutting-noise-in-api-drift-alerts-how-apidiffguard-ignores-timestamps-ids-and-reordered-arrays) explains why reordered arrays shouldn't alert when a type flip should.
 
-## Why Not Just Normalize It on the Client?
+## Can You Normalize an Object or Array on the Client?
 
 You can, and you should, as a defensive layer. But normalizing hides the change, and a hidden change is still a change.
 
@@ -80,21 +80,21 @@ export function asArray<T>(value: T | T[] | null | undefined): T[] {
 }
 ```
 
-The helper makes the consumer work. It also means the server's contract can drift with no error at either end. In an X growth agent I built, four hardcoded target accounts that no longer existed absorbed 88% of comment attempts for about six weeks, and every run logged success. Nothing in the pipeline was checking the thing that had changed, so the failure looked like normal operation. A count-dependent response shape has the same property: The logs look fine, the code runs, and the contract is quietly wrong.
+The helper makes the consumer work. It also means the server's contract can drift with no error at either end. With a count-dependent response shape, the logs look fine, the code runs, and the contract is quietly wrong.
 
 Agents make this worse, because an agent consuming a tool result has no human reading the payload. The Model Context Protocol lets a tool declare an `outputSchema`; servers must return structured results that conform to it, and clients should validate them ([MCP specification, Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)). That only helps if the declared schema pins `"type": "array"`. A one-item object that slips past a loose schema reaches the model as a single record, and the agent reasons over it as if it were the whole list.
 
 Detection has to happen where the shape changes. That's the gap [APIDiffGuard](https://apidiffguard.com) is built around. It monitors API responses, detects schema drift, and compares versions, and that is the layer where a change in a field's type, like array to object, belongs: in a drift check, before a consumer files a bug report. The diff engine lives in the open-source repo as the MIT-licensed `@apidiffguard/diff` package (`packages/diff-engine`), and a free JSON diff tool needs no login. Snapshot testing and schema diffing catch this in different ways, and [API Snapshot Testing vs Schema Diffing for Drift](https://www.robatdasorvi.com/chapters/building/api-snapshot-testing-vs-schema-diffing-for-drift) compares the two. A diff can tell you the shape changed. It can't tell you whether a consumer's code handles the new shape. That part still takes a person reading the code.
 
-## Why Doesn't Anyone Fix the Contract?
+## Pin the Array and Record It as an Intended Breaking Change
 
-Because fixing the shape breaks every consumer who learned the object, while leaving it alone only breaks the consumers who never learned it. The one-item object works for any client that branches on `Array.isArray`, and the team gets to call the API stable.
+Fixing the shape breaks every consumer who learned the object, while leaving it alone only breaks the consumers who never learned it. The one-item object works for any client that branches on `Array.isArray`, and the team gets to call the API stable.
 
 The incentives keep the bug alive. Pinning the array changes the single-result response, which is the case most likely to show up in a demo, a fixture, or a support ticket. Leaving it alone costs nothing visible until a client that assumed an array reads `.length` on an object, gets `undefined`, and a `for` loop bounded by it runs zero times without raising an error. The gap is social. Nobody wants to be the person who files the breaking-change ticket for an array. If you do pin it, record the change as intended so the drift history survives it; [Accept an Intended API Schema Change Without Losing History](https://www.robatdasorvi.com/chapters/building/accept-an-intended-api-change-without-losing-drift-history) covers that workflow.
 
 Stripe handles collections well. Its list responses are objects with a `data` array and a `has_more` flag ([Stripe, API pagination](https://docs.stripe.com/api/pagination)), and the wrapper leaves room for metadata like `has_more` alongside the list. Wrapping a collection in an object is a sound design, and that deserves credit. The defect is switching between object and array depending on the count. A list endpoint should always return the same wrapper, and a lookup endpoint should always return one resource. The number of matches should change what's inside the response, never its type.
 
-## What Changes If the Array Is Pinned?
+## What Clients and Reviewers Gain From a Pinned Array
 
 Clients stop checking whether a field is an array before iterating it, and `asArray` becomes a leftover instead of a load-bearing wrapper. Review of new endpoints checks cardinality along with field names. Every list field gets `type: array` in the schema, and every example payload includes a zero-item case and a one-item case. Your team's drift review treats an object-where-array-was as a breaking change, not a cosmetic one.
 

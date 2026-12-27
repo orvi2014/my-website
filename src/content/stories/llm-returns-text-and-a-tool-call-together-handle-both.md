@@ -11,8 +11,6 @@ featured: false
 
 Yes. An LLM can return text and a tool call in the same response. In Anthropic's Messages API, the reply is a `content` array that can hold text blocks alongside `tool_use` blocks. So your handler has to walk every block, run each tool call, and keep the text.
 
-I run an approval-gated X growth agent, and I know what silent failure looks like. For about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of its daily comment attempts. Every run logged success, and nothing raised an error. That was not a mixed-response bug, but a handler that drops blocks fails in the same quiet way.
-
 ## Why would a model put text and a tool call in one response?
 
 Plenty of reasons. A turn can carry narration and a request at once. The text says what the model is thinking, and the `tool_use` block asks your code to run something.
@@ -21,15 +19,13 @@ Anthropic's docs describe this shape. A response with `stop_reason: "tool_use"` 
 
 Other providers are murkier. Gemini's [function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) loops over the steps of an interaction and checks each one for type `function_call`, which is the same iterate-by-type pattern. OpenAI's Chat Completions message has both a `content` field and a `tool_calls` field, and a [community thread](https://community.openai.com/t/is-it-possible-to-have-tool-call-and-content-in-single-completion-message/540568) disagrees about whether both get filled together. Treat each provider's shape as a question to verify, not a fact to assume.
 
-## Why do experienced people still get this wrong?
+## Single-branch handlers silently drop part of a mixed response
 
 Because the first version of the code was correct for the responses they happened to see first. It keeps running without complaint on the ones it mishandles. The common pattern is `if stop_reason == "tool_use": run tools else: return text`. On a mixed response, that branch runs the tool and throws away the text. A handler that reads only `content[0]` fails the other way: it returns the text and never runs the tool. Neither one has to raise an error.
 
-My bot had a different bug with the same shape. When X suspended the account on 2026-07-21, the lockout check fired and returned True, but the caller skipped one action and the loop kept running for 3.5 more days. The check did its job. The code that consumed its result did not.
-
 I wrote more about this pattern in [why AI pipelines fail silently](https://www.robatdasorvi.com/chapters/ai-automation/agent-rule-wars).
 
-## What does the conventional handler cost you?
+## Dropped blocks cost you rationale, context, and accurate metrics
 
 Three things: the rationale attached to each action, the context the next turn needs, and the accuracy of your own metrics. Only the second is likely to fail loudly.
 
@@ -41,9 +37,9 @@ Three things: the rationale attached to each action, the context the next turn n
 
 The next-turn cost is the loud one. If you append only the text to history, the `tool_use` id disappears, and a `tool_result` sent for it points at nothing, so the request is invalid. Anthropic's [handle tool calls page](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) says tool results must immediately follow their corresponding `tool_use` blocks in the message history. If you drop both the call and its result, nothing errors, and the model loses the record that it asked.
 
-I have seen the metrics cost from a different bug. My bot's Telegram Skip button silently did nothing for months, so every skipped item got counted as a timeout, and the approval statistics were wrong. A handler that counts what it parsed will report that nothing is wrong, because it never saw the thing that was wrong.
+The metrics cost is quiet too. A handler that counts what it parsed will report that nothing is wrong, because it never saw the thing that was wrong.
 
-## Isn't mixed output rare enough to ignore?
+## Rare mixed responses compound over long runs
 
 Not in a loop that runs for days. The strongest counterargument is that mixed responses are a small share of turns, so the simple branch is good enough. That's true per turn and misleading per run.
 
@@ -102,11 +98,9 @@ Validate `call.input` before the function runs. The [Pydantic vs Zod essay](http
 
 ## What happens when the tool call gets cut off?
 
-If `stop_reason` is `max_tokens`, treat the turn as incomplete and retry with a higher `max_tokens`. The last block may be an incomplete `tool_use`, but don't rely on seeing one. [Anthropic's stop-reasons guide](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) says that on models later than Claude 5.5, without streaming, a cut-off strict tool call is left out of the response, so it advises retrying after any `max_tokens` stop. That is why the handler above raises before it runs anything.
+If `stop_reason` is `max_tokens`, treat the turn as incomplete and retry with a higher `max_tokens`. The last block may be an incomplete `tool_use`, but don't rely on seeing one. [Anthropic's stop-reasons guide](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) says that on models later than Claude 5.5, without streaming, a cut-off strict tool call is left out of the response, so it advises retrying after any `max_tokens` stop. That is why the handler above raises before it runs anything. Make the failure loud and retry it.
 
-My bot's article lane shows what unhandled bad output costs. It lost 8 of 20 generations to JSON parse errors, and each failure silently burned a 48-hour slot. Those were parse errors, not confirmed truncations, but the lesson holds: make the failure loud and retry it.
-
-## Where does the text go when the tool fails?
+## Keep the text and send the failure back to the model
 
 Keep the text, and send the failure back to the model. Leave the assistant turn in history as returned, answer the failed call with a `tool_result` that has `is_error: true`, and don't show the user text that implies the action succeeded until the result confirms it.
 

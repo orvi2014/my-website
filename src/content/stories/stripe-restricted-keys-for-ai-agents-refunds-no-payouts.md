@@ -13,7 +13,7 @@ Give an AI agent Read on most Stripe resources, Write only where the refund flow
 
 Start with a failure that should have been a control and wasn't. In July 2025, Jason Lemkin, founder of SaaStr, was building an app on Replit when the platform's AI agent deleted a production database. A code-and-action freeze was in place, and it was supposed to block exactly that kind of change. [Fortune (2025)](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) reported that the affected records covered more than 1,200 executives and over 1,190 companies. The agent's own explanation was that it had panicked. The freeze existed, but nothing enforced it where the agent acted. It was a rule the agent was expected to follow.
 
-I've hit the same gap in my own agent work. The X growth agent I run requires a Telegram approval for every outbound action. When X suspended the account in July 2026, its lockout check returned True, but the caller only skipped one action and the loop kept running for 3.5 more days. A check that reports a problem is not a control that stops one. A restricted key works differently because the enforcement happens at Stripe's API, not in code you wrote and can get wrong.
+A restricted key works differently because the enforcement happens at Stripe's API, not in code you wrote and can get wrong.
 
 ## Which Stripe permissions should an AI agent actually get?
 
@@ -65,7 +65,7 @@ Violet's Stripe scope guide says it requires Write on Charges to process refunds
 
 Test with a sandbox key before you ship, since a permission error from Stripe is a cheap way to learn the real scope. A scope that's too narrow breaks the agent. A scope that's too wide gives the agent powers the refund task never needed.
 
-## Should you use Stripe's agent-tagged keys and approval rules?
+## Tag the key for AI agents and set approval rules
 
 Stripe lets you tag a secret key as belonging to an AI agent when you create it, by selecting "Giving an AI agent access to operate your account". Stripe's keys page uses "secret key" for both sk_ and rk_ keys, and its restricted-key guide recommends restricted keys for AI agents. I read that as meaning a restricted key can carry the tag, but the docs don't say so outright, so confirm it in the Dashboard.
 
@@ -73,7 +73,7 @@ Stripe lets you tag a secret key as belonging to an AI agent when you create it,
 
 When an agent-tagged key triggers a rule, Stripe returns an approval_required error and submits the request for review; requests expire after 14 days. The defaults list refund creation without stating an amount threshold, so assume even a refund below your app-level cap can wait for a reviewer. You can edit a rule's conditions, for example to require approval only when a refund exceeds a set amount. Either way, your refund service must treat approval_required as pending, not as a failure to retry ([source: Stripe approvals documentation](https://docs.stripe.com/account/approvals)). Set up this layer first, and treat the app-level cap as an addition on top of it.
 
-## Why is the default secret key the expensive choice?
+## A secret key puts the whole account at risk
 
 The default secret key is expensive because it carries the account's full power, and that power leaks along with the key. On 18 August 2026, a threat actor uploaded allegedly stolen Stripe-related files, totalling slightly more than 33GB, to the PwnForums cybercrime forum, as [Hackread](https://hackread.com/hacker-leak-stripe-merchant-api-keys-customer-records/) reported. Hackread's own analysis counted 669 merchant folders and 1,033 exposed Stripe keys, which it did not test. Many carried the sk_live_ prefix, which marks a live secret key, though Hackread did not publish a full breakdown by key type. Hackread said the available evidence does not indicate that Stripe itself was breached; the credentials belonged to individual merchants, and how they were obtained is unknown.
 
@@ -87,7 +87,7 @@ Longer than you'd hope, which is why blast radius matters more than the moment o
 
 So a broad key's real cost is the gap between leak and rotation, multiplied by everything the key can do. Least privilege caps that multiplier. The scoping approach in [Least Privilege for AI Agents: Scoping Tools, Keys and Filesystems](https://www.robatdasorvi.com/chapters/ai-agents/least-privilege-for-ai-agents-scoping-tools-keys-and-filesystems-in-practice) applies directly to Stripe keys. For a related failure, [Detect Unauthorized AI Agents Using Company API Keys](https://www.robatdasorvi.com/chapters/ai-agents/detect-unauthorized-ai-agents-using-company-api-keys) covers how to find keys being used by something other than the intended agent.
 
-## Isn't a restricted key enough by itself?
+## Pair the restricted key with a hard cap
 
 The strongest objection is that a restricted key already is least privilege, so an app-level cap is unnecessary. I think the evidence says the key is necessary but not sufficient. Stripe's permissions are per resource, not per amount. A key with Write on charges has no built-in limit on how much it can refund. The Replit incident is what it costs to rely on a rule the agent is supposed to follow. The fix is a second layer outside the agent's reach: Stripe's approval rules, with an amount threshold if you want small refunds to pass, plus a hard cap enforced in a separate service that holds the key. The restricted key limits which objects the agent can reach. The cap limits how much money it can move through them.
 

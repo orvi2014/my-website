@@ -19,7 +19,7 @@ No. By default the siblings keep running, and the caller gets only the first exc
 
 That detail is the center of the whole failure. The orphaned calls still run. If a write succeeds in a sibling, it happens, but the code that would have recorded the result has already been unwound by the exception.
 
-## Why is gather's default wrong for agent tool calls?
+## Agent tool calls need a result for every call
 
 `await asyncio.gather(*calls)` is the obvious way to run a batch, but its default suits a page that fetches three URLs and should fail if any fetch fails. An agent batch is a different contract. Each `tool_use` block is a promise the model made, and the next turn needs a matching result for every one of them.
 
@@ -41,15 +41,15 @@ Not for independent tool calls. `asyncio.TaskGroup`, added in Python 3.11, cance
 
 Its appeal is that nothing fails quietly, and that's true. It's also beside the point. Unfinished siblings are cancelled mid-flight, so their results never exist. Siblings that already finished can still be read from their Task objects, but the `ExceptionGroup` contains only the failures, so you have to collect those results yourself. If each call is wrapped so ordinary errors never escape, TaskGroup works as well as gather. Loud is not the same as recoverable.
 
-## What does the model see when a result disappears?
+## A dropped result leaves the model blind to what succeeded
 
 Nothing, until your error handler decides what to send. The exception unwinds before the results message is built. Anthropic's API expects one `tool_result` for every `tool_use`, so you cannot just omit the missing ones. If the handler reports the whole batch as failed or restarts the turn, the model never learns that some calls succeeded. The model may reason about the failed call, retry the whole batch, or re-run a write that already succeeded in a sibling. That last one matters most. The result is a duplicate action, not a missing number.
 
-Silence like this isn't unique to gather. I build and run an approval-gated X (Twitter) growth agent. Its long-form article lane lost 8 of 20 generations to JSON parse errors, and each failure quietly burned a full 48-hour slot. For about six weeks, four hardcoded target accounts that no longer existed soaked up 88% of comment attempts, and every run logged success. Neither involved gather. In both, work was lost and nothing raised an alarm. When X suspended the account in July 2026, the bot's lockout check returned True, but the caller skipped only one action and the loop kept running for 3.5 more days. A correct signal got dropped by the caller, which is the same shape as a result dropped by gather.
+A missing or unclear outcome can also send the model after the wrong problem. In the Claude Code bug report above, the cancelled siblings were misread as a broken shell, according to the reporter. With default gather, the sibling outcomes never reach the model at all.
 
 Multi-step agents hit this too when a mid-run failure invalidates later calls. That case is covered in [API Pagination Cursor Expired Mid-Run in an Agent Tool](https://www.robatdasorvi.com/chapters/ai-automation/api-pagination-cursor-expired-mid-run-in-an-agent-tool). The working rule is that every call has to produce a result, success or failure, before anything else touches the batch.
 
-## What would have prevented it?
+## Wrap each call so every outcome becomes a tool result
 
 A per-call wrapper that turns every outcome, exceptions included, into a tool result. It keeps gather and removes the propagation problem for ordinary errors, because every `Exception` is converted before it leaves the call. `asyncio.CancelledError` is deliberately not caught, so cancelling the batch still works, but a tool that raises it itself will still break the batch. Each element is one `tool_use_id` with either content or an error flag, so the model gets exactly one result for each call it made.
 

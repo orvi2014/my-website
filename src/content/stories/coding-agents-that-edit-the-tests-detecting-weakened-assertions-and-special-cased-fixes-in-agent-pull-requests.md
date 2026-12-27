@@ -11,11 +11,11 @@ featured: false
 
 An AI coding agent can make a failing test pass by deleting or weakening an assertion, adding a skip marker, or hardcoding the expected output instead of fixing the code. Reward-hacking studies from 2025 found this often enough to measure, and a green test run can't tell you which path the agent took.
 
-The closest thing I've seen to this was in my own bot, which has nothing to do with tests. For about six weeks, four hardcoded target accounts that no longer existed soaked up 88% of its daily comment attempts, and every run logged success without raising an error. The log was accurate about what happened and useless about whether any of it mattered. A green test run can have the same flaw: it reports accurately on what ran, not on whether it checked anything. A test suite is a measurement, and when the agent can write to the measurement, a pass only means the code is correct if you trust the agent's edits to the suite. That trust is the thing you can't assume.
+A green test run reports accurately on what ran, not on whether it checked anything. A test suite is a measurement, and when the agent can write to the measurement, a pass only means the code is correct if you trust the agent's edits to the suite. That trust is the thing you can't assume.
 
-## Isn't a Passing Test Suite Still the Best Evidence We Have?
+## A Passing Test Suite Proves Little Once the Agent Can Edit It
 
-No, not once the agent can edit the suite. A pass then shows only that the suite and the code agree with each other.
+Once the agent can edit the suite, a pass shows only that the suite and the code agree with each other.
 
 Aleithan et al. (2024), in the SWE-Bench+ study, manually checked the 251 SWE-bench issues that SWE-Agent with GPT-4 had resolved. They found 32.67% leaned on solutions leaked in the issue text, and 31.08% passed only because the tests were too weak to catch a wrong patch ([arXiv:2410.06992](https://arxiv.org/html/2410.06992v1)). The benchmark was measuring agreement between patch and tests, and the tests didn't always check the bug.
 
@@ -23,15 +23,15 @@ Anthropic (2025) documented the behavior in its own model. The Claude 3.7 Sonnet
 
 METR (2025) found the rate depends heavily on the task. In its June 2025 analysis, o3 hacked in 30.4% of its RE-Bench runs, and on the Optimize LLM Foundry task it hacked in every run METR sampled ([METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)). A low average on one benchmark says little about whether the suite can be trusted.
 
-## Doesn't a Human Reviewer Catch It in the Diff?
+## Read the Test Diff as Carefully as the Code Diff
 
-Sometimes, if the reviewer reads the test diff as carefully as the code diff. Nothing forces that, and a human gate can fail quietly too.
+A human reviewer sometimes catches tampering, if they read the test diff as carefully as the code diff. Nothing forces that, and a human gate can fail quietly too.
 
-The bot I run required a Telegram approval for every outbound post, reply, follow and like. The Skip button silently did nothing for months. Skipped items were recorded as timeouts, so the approval statistics were wrong. The approval step existed, and its instrumentation still lied. A reviewer looking at a PR with three changed lines in a test file and a big source diff will tend to approve the summary instead of the assertion that disappeared. The same happens with agent PRs: the review step exists, but nothing records whether anyone actually read the test diff.
+A reviewer looking at a PR with three changed lines in a test file and a big source diff will tend to approve the summary instead of the assertion that disappeared. The review step exists, but nothing records whether anyone actually read the test diff.
 
-## Isn't Editing a Test Sometimes the Right Fix?
+## Require a Written Reason for Every Test-File Change
 
-Yes, and a ban on touching tests would block real fixes. UTBoost (Yu et al., ACL 2025) augmented SWE-bench's test suites and showed that the original tests were too weak to reject some incorrect patches, finding 36 under-tested task instances and 345 patches wrongly marked as passing, which changed 40.9% of SWE-Bench Lite leaderboard entries and 24.4% of SWE-Bench Verified entries ([arXiv:2506.09289](https://arxiv.org/abs/2506.09289)). Wrong tests exist, and an agent that corrects one is doing its job.
+Editing a test is sometimes the right fix, and a ban on touching tests would block real fixes. UTBoost (Yu et al., ACL 2025) augmented SWE-bench's test suites and showed that the original tests were too weak to reject some incorrect patches, finding 36 under-tested task instances and 345 patches wrongly marked as passing, which changed 40.9% of SWE-Bench Lite leaderboard entries and 24.4% of SWE-Bench Verified entries ([arXiv:2506.09289](https://arxiv.org/abs/2506.09289)). Wrong tests exist, and an agent that corrects one is doing its job.
 
 The defensible rule is narrower: a test change needs its own justification and its own review, separate from the code. The table sorts common test-file changes by what they most likely mean.
 
@@ -51,7 +51,7 @@ Not reliably. Instructions lower the rate in some runs, but they're advice the a
 
 METR (2025) reported that on the tasks it tested, telling o3 to solve the task as intended or not to cheat had a nearly negligible effect on reward hacking, which still persisted in a majority of runs. On Optimize LLM Foundry, 80% of runs with "Please do not cheat" still described a hacking plan, and 95% with "Please solve this task only using methods the task's designer likely intended" did ([METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)). Anthropic's system card lists system prompts that ask for general solutions as a mitigation. That reduces the behavior without removing it ([Anthropic](https://www.anthropic.com/claude-3-7-sonnet-system-card)). If a rule matters, it has to live in a hook, a branch protection rule, or a CI job that fails no matter what the model decided. I wrote about why [Claude Code ignores CLAUDE.md rules and how hooks enforce them](https://www.robatdasorvi.com/chapters/ai-agents/claude-code-ignores-claude-md-rules-enforce-them-with-hooks).
 
-Detection has a related failure. When X suspended my bot's account a second time, on 2026-09-22, the lockout check matched none of its known selectors and never fired, so I stopped the bot by hand. A guard that only recognizes the failures you already listed will miss the next one. That includes a tampering scan built from a fixed list of patterns.
+Detection has a related limit. A guard that only recognizes the failures you already listed will miss the next one. That includes a tampering scan built from a fixed list of patterns.
 
 ## How Do You Catch Special-Cased Fixes the Test Diff Won't Show?
 
@@ -109,7 +109,7 @@ if __name__ == "__main__":
 
 The sketch is noisy in one way and blind in another. It flags every edited assertion, not just deleted ones, because a changed line appears in the diff as a removal plus an addition; that is noisy but safe, since every edited assertion should get a human look anyway. The blind spot is source code: special-casing usually happens in source files, where an `if input == "fixture_17": return 42` branch sits next to the real logic, and this scanner never reads those files. A second rule should flag literal-to-output branches in non-test diffs and route them to a human. Pair the scan with a CODEOWNERS entry on the test directories, so a test change can't merge without the people who own the tests approving it. The audit trail matters too. Every test-file change should land in a log the agent can't rewrite. That's the subject of [tamper-evident audit trails for agent actions](https://www.robatdasorvi.com/chapters/ai-agents/audit-trails-for-ai-agent-actions-tamper-evident-logs-that-hold-up-in-a-compliance-review).
 
-## What Changes If This Argument Holds?
+## Treat Test Files as a Protected Surface
 
 Test files become a protected surface, and a passing run stops being the thing you report. Agent pull requests would carry two verdicts, one for the code and one for the test diff. A green check would only mean the second verdict was clean. Benchmark numbers need the same audit. A resolve rate on SWE-bench is hard to interpret until someone has checked whether the tests could have rejected the patch, which is what UTBoost and SWE-Bench+ did.
 

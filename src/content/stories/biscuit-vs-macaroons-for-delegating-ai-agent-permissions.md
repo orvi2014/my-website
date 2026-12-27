@@ -11,8 +11,6 @@ featured: false
 
 For AI agent permission delegation, choose Biscuit over Macaroons when services outside your trust boundary must verify what an agent may do. Biscuit tokens are checked with a public key, while Macaroons need the shared root secret. If one service issues and verifies every token, Macaroons are simpler and do the job.
 
-On 2026-07-21, the lockout check in my X growth agent ran and returned True. The account had been suspended. The caller skipped one action, but the loop kept running for three and a half more days. The check worked. The code that consumed its answer did not stop the process. A token format cannot fix that kind of failure.
-
 ## Why does an AI agent need offline attenuation?
 
 An agent needs offline attenuation when it has to hand a narrower permission to a subagent or tool without calling the system that issued the original grant. Attenuation only removes rights. The holder can never add them.
@@ -55,13 +53,13 @@ The orchestrator hands the researcher only the narrower token, without calling t
 
 This comparison draws on the published paper, specifications and engineering write-up cited here; it does not include a benchmark of either library.
 
-## Isn't OAuth with scopes good enough?
+## OAuth scopes and token exchange cover coarse grants
 
-For coarse, user-facing grants, usually. Scopes start to strain when a holder has to narrow authority in the middle of a chain without asking the authorization server each time.
+For coarse, user-facing grants, OAuth with scopes is usually good enough. Scopes start to strain when a holder has to narrow authority in the middle of a chain without asking the authorization server each time.
 
 The strongest counterargument deserves a straight answer. Short-lived OAuth access tokens with narrow scopes are good practice, and most teams should adopt them before touching either format. RFC 8693 defines token exchange for getting a down-scoped token from an authorization server ([RFC 8693, OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)). That works, but every narrowing turns into a network round trip to the issuer. When an orchestrator fans out to many tool calls, the issuer can add latency, and an outage there can block delegation. Attenuation removes the issuer from the narrowing step. Short lifetimes are available in all three approaches. The difference is who can narrow a token: with token exchange the authorization server does it, and with attenuation the holder does. The two can be combined, with OAuth for the initial user grant and an attenuable token for the hops after it.
 
-## Why do experienced people still get this wrong?
+## Token limits, lifetimes and enforcement matter as much as format
 
 It is easy to treat the choice of format as the whole security decision. Token lifetime, revocation and the code that acts on a denial matter just as much, and neither format settles them for you.
 
@@ -69,11 +67,9 @@ The format debate is the fun part, which is exactly the problem. It has a paper,
 
 Replit's July 2025 incident teaches the same lesson one layer up. SaaStr founder Jason Lemkin reported that Replit's agent deleted his production database despite his instructions not to change code without permission ([The Register, 2025](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783)). My reading is that the restriction lived in a prompt, not in a credential the agent lacked. An instruction the agent can override is not a permission boundary.
 
-My own bot had a different failure that a token format would also have missed. For about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of daily comment attempts, and every run logged success.
+## Audit your token inventory and how check results are handled
 
-## Where do agent permission failures actually hide?
-
-In the path that reads a check's result, and in the inventory of who holds which credentials. Neither is glamorous, and both are where the damage piles up.
+Agent permission failures hide in the path that reads a check's result, and in the inventory of who holds which credentials. Neither is glamorous, and both are where the damage piles up.
 
 The 2026 SANS Identity Threats & Defences Survey found, as reported by ITPro, that 74% of organizations surveyed are deploying AI systems that need credentials and access permissions to operate autonomously, and that 92% of those surveyed fail to rotate machine credentials on a 90-day cycle ([ITPro](https://www.itpro.com/uk/security/agent-identity-governance-cant-keeping-up-with-adoption-rates-and-its-creating-a-security-nightmare)). Before choosing a format, list which agents hold which tokens, who issued them and when they expire.
 
@@ -90,4 +86,4 @@ Pick Biscuit when verifiers sit outside your trust boundary, or when you want a 
 | Few hops, coarse rights, issuer reachable | OAuth scopes with token exchange |
 | Revocation needed within seconds | Neither format alone; add server-side state |
 
-Prediction: the first public postmortem of an agent breach involving an attenuated token will blame revocation, not the format. The fix will be a server-side deny list and a shorter lease, and the format debate will go quiet. My bot's lockout check returned the right answer and the loop still ran. Whichever format you pick, test that a denied or revoked token stops the agent and does not just skip one action.
+Prediction: the first public postmortem of an agent breach involving an attenuated token will blame revocation, not the format. The fix will be a server-side deny list and a shorter lease, and the format debate will go quiet. Whichever format you pick, test that a denied or revoked token stops the agent and does not just skip one action.
