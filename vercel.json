@@ -60,6 +60,13 @@
     { "source": "/chapters/football/2026-world-cup-predictions", "destination": "/chapters/football", "permanent": true },
     { "source": "/chapters/ai-automation/how-i-shipped-agencyhandy-in-45-days", "destination": "/chapters/ai-automation", "permanent": true },
     { "source": "/chapters/technology/tools-i-actually-use-2026", "destination": "/chapters/technology", "permanent": true },
-    { "source": "/chapters/technology/sample-post", "destination": "/chapters/technology", "permanent": true }
+    { "source": "/chapters/technology/sample-post", "destination": "/chapters/technology", "permanent": true },
+
+    { "source": "/chapters/ai-automation/i-use-ai-to-build-i-dont-let-it-think-for-me", "destination": "/chapters/ai-automation/ai-assisted-coding-vs-vibe-coding", "permanent": true },
+    { "source": "/stories/i-use-ai-to-build-i-dont-let-it-think-for-me", "destination": "/chapters/ai-automation/ai-assisted-coding-vs-vibe-coding", "permanent": true },
+    { "source": "/chapters/stories/i-use-ai-to-build-i-dont-let-it-think-for-me", "destination": "/chapters/ai-automation/ai-assisted-coding-vs-vibe-coding", "permanent": true },
+    { "source": "/chapters/building/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed", "destination": "/chapters/building/why-i-built-hard-spending-caps-for-llm-apis", "permanent": true },
+    { "source": "/stories/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed", "destination": "/chapters/building/why-i-built-hard-spending-caps-for-llm-apis", "permanent": true },
+    { "source": "/chapters/stories/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed", "destination": "/chapters/building/why-i-built-hard-spending-caps-for-llm-apis", "permanent": true }
   ]
 } 

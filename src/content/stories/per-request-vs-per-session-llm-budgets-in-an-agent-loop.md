@@ -92,7 +92,7 @@ The enforcement has to sit outside the loop the model controls. AWS's Well-Archi
 
 The brake has to fail closed. If the estimate is missing, treat it as expensive. Silent defaults to zero are how a budget becomes decorative.
 
-Related reading: [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed) goes further on estimation. For limits that protect a shared product instead of one run, [Cap LLM Spend per End User in a Multi-Tenant SaaS App](https://www.robatdasorvi.com/chapters/building/cap-llm-spend-per-end-user-in-a-multi-tenant-saas-app) covers the other axis. Whether a hard cap rather than an alert is the right tool at the provider layer is covered in [How to Set a Hard LLM API Spend Limit (Alerts Won't)](https://www.robatdasorvi.com/chapters/building/why-i-built-hard-spending-caps-for-llm-apis).
+Related reading: [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/why-i-built-hard-spending-caps-for-llm-apis) goes further on estimation. For limits that protect a shared product instead of one run, [Cap LLM Spend per End User in a Multi-Tenant SaaS App](https://www.robatdasorvi.com/chapters/building/cap-llm-spend-per-end-user-in-a-multi-tenant-saas-app) covers the other axis. Whether a hard cap rather than an alert is the right tool at the provider layer is covered in [How to Set a Hard LLM API Spend Limit (Alerts Won't)](https://www.robatdasorvi.com/chapters/building/why-i-built-hard-spending-caps-for-llm-apis).
 
 ## How I Scoped the Budget in Baar-Core
 

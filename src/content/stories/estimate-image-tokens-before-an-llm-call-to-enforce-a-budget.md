@@ -82,7 +82,7 @@ export async function preflight({ guard, model, width, height, textTokens, maxOu
 }
 ```
 
-For a 1000×1000 image on a standard-tier model, `imageTokens` returns 1,296, which matches the docs. The integration in the [noburn](https://noburn.dev) README uses the same fields. `guard.check` takes `model`, `estimatedTokensIn`, and `estimatedTokensOut`, and a blocked result means you skip the request. noburn makes its decision inside the caller's code, with no proxy, so the check only receives the fields you pass it: model, token estimates and end user. It never receives the image. Estimating is therefore the caller's job, and that is the trade-off of keeping a direct provider connection. The reasoning behind a gate like this is in [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed).
+For a 1000×1000 image on a standard-tier model, `imageTokens` returns 1,296, which matches the docs. The integration in the [noburn](https://noburn.dev) README uses the same fields. `guard.check` takes `model`, `estimatedTokensIn`, and `estimatedTokensOut`, and a blocked result means you skip the request. noburn makes its decision inside the caller's code, with no proxy, so the check only receives the fields you pass it: model, token estimates and end user. It never receives the image. Estimating is therefore the caller's job, and that is the trade-off of keeping a direct provider connection. The reasoning behind a gate like this is in [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/why-i-built-hard-spending-caps-for-llm-apis).
 
 ## What Can an Estimate Not See?
 

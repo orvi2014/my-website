@@ -111,7 +111,7 @@ noburn is hosted-only today. Self-hosting is a gap, not a stance. There isn't en
 
 ## Is It Worth Building Yourself?
 
-Yes, if your LLM cost grows with the number of end users and you aren't already routing every call through a gateway. The per-call check is small. The pre-flight pattern gets a fuller treatment in [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/pre-flight-budget-checks-blocking-an-llm-call-before-it-is-billed).
+Yes, if your LLM cost grows with the number of end users and you aren't already routing every call through a gateway. The per-call check is small. The pre-flight pattern gets a fuller treatment in [Pre-Flight Budget Checks: Blocking an LLM Call Before It Is Billed](https://www.robatdasorvi.com/chapters/building/why-i-built-hard-spending-caps-for-llm-apis).
 
 The documents above all point the same way. Provider limits are scoped to the account. Gateway budgets need routing and a database. Rate limits count requests, not dollars. What's left is the check in your own call path.
 

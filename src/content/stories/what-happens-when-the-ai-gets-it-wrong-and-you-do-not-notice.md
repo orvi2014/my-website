@@ -88,4 +88,4 @@ That feeling is fast. Checking is slower. One of those is worth keeping.
 
 ## Related reading
 
-The workflow that produces these bugs is [vibe coding versus AI-assisted development](/chapters/ai-automation/i-use-ai-to-build-i-dont-let-it-think-for-me). The same silence, at pipeline scale, is [agent rule conflicts](/chapters/ai-automation/agent-rule-wars).
+The workflow that produces these bugs is [vibe coding versus AI-assisted development](/chapters/ai-automation/ai-assisted-coding-vs-vibe-coding). The same silence, at pipeline scale, is [agent rule conflicts](/chapters/ai-automation/agent-rule-wars).
