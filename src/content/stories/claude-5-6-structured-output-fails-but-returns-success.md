@@ -9,9 +9,9 @@ tags: ["claude 5.6", "structured outputs", "schema_enforcement_failed", "stop_re
 featured: false
 ---
 
-A Claude 5.6 structured output that misses its schema comes back as HTTP 200 with `stop_reason` set to `schema_enforcement_failed`, and Anthropic bills you for that response. Check the stop reason before you parse, validate every payload yourself, and count failed attempts against your spend cap.
+When Claude 5.6 structured output fails but returns success, the response missed your schema: the API still sends HTTP 200, sets `stop_reason` to `schema_enforcement_failed`, and bills you for it. Check the stop reason before you parse, validate every payload yourself, and count failed attempts against your spend cap.
 
-This is easy to miss because a failed structured output still looks like a successful API call. Notebookcheck published its story on 22 December 2026 and updated it the next day. It reports that output is no longer guaranteed to match your schema on models later than Claude 5.5. Anthropic's own [troubleshooting page](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed) is more measured: "In rare cases, a response might not match your schema." The [Notebookcheck article](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html) also says the official SDKs don't retry these failures automatically, and that failed responses are billed. As of 27 December 2026, the [Hacker News thread](https://news.ycombinator.com/item?id=51022703) has 602 points and 190 comments. Much of the discussion is about whether constrained decoding can guarantee valid JSON. Anthropic's troubleshooting page does not give a failure rate, so measure your own.
+This is easy to miss because a failed structured output still looks like a successful API call. Notebookcheck published its story on 22 December 2026 and updated it the next day. It reports that output is no longer guaranteed to match your schema on models later than Claude 5.5. Anthropic's own [troubleshooting page](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed) is more measured: "In rare cases, a response might not match your schema." The same page says the SDK doesn't retry the request and that you're billed for the response, which matches the [Notebookcheck article](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html). As of 27 December 2026, the [Hacker News thread](https://news.ycombinator.com/item?id=51022703) has 602 points and 190 comments. Much of the discussion is about whether constrained decoding can guarantee valid JSON. Anthropic's troubleshooting page does not give a failure rate, so measure your own.
 
 ## What a schema miss looks like on the wire
 
@@ -23,7 +23,7 @@ The Anthropic docs also note that if you use the Python SDK's `client.messages.p
 
 Any check that reads the HTTP status or looks for a `content` array will count a schema miss as a success. Anthropic (2026) documents the status as 200 and puts the failure only in `stop_reason`, so a wrapper that never reads that field will miss it. Batches are worse. The docs say a failed batch item still has the result type `succeeded`.
 
-I have paid for quiet failures of a simpler kind. My X bot's long-form article lane lost 8 of 20 generations to JSON parse errors, and each failure silently burned a 48-hour slot.
+I have seen the same gap in my own X bot. For about six weeks, four hardcoded target accounts that no longer existed absorbed 88% of its daily comment attempts. Every run logged success; nothing raised an error.
 
 ## Retries are where the money goes
 
