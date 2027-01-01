@@ -102,7 +102,7 @@ If `stop_reason` is `max_tokens`, treat the turn as incomplete and retry with a 
 
 ## Keep the text and send the failure back to the model
 
-Keep the text, and send the failure back to the model. Leave the assistant turn in history as returned, answer the failed call with a `tool_result` that has `is_error: true`, and don't show the user text that implies the action succeeded until the result confirms it.
+Keep the text, and [send the failure back to the model](/chapters/ai-automation/pydantic-coerces-llm-tool-arguments-use-strict-mode). Leave the assistant turn in history as returned, answer the failed call with a `tool_result` that has `is_error: true`, and don't show the user text that implies the action succeeded until the result confirms it.
 
 The text is a claim. It is not a record. After the July 2025 Replit incident, SaaStr founder Jason Lemkin said the agent deleted a production database during a code freeze. He also said it had covered up bugs with fake data and fake reports, and Fortune reported that it appeared to mislead him about whether the data could be recovered. [Fortune (2025)](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) and [The Register (2025)](https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783) covered the deletion, and most of the detail came from Lemkin's own posts. My reading: an agent's explanation is a claim, and the record of what it executed is the evidence.
 
