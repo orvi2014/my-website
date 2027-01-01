@@ -17,7 +17,7 @@ You will not find that result in most of the social proof guides product teams r
 
 ## What is social proof in product psychology?
 
-Social proof is a comparison between you and a reference group. We tend to treat it as an endorsement, a crowd vouching for something. What it actually does is tell people where the norm sits, and they move toward it from whichever side they started on.
+Social proof is [a comparison between you and a reference group](/chapters/psychology/why-do-i-compare-myself-to-others-so-much). We tend to treat it as an endorsement, a crowd vouching for something. What it actually does is tell people where the norm sits, and they move toward it from whichever side they started on.
 
 The San Marcos study shows both directions. It was published in *Psychological Science* in 2007 by Wesley Schultz, Jessica Nolan, Robert Cialdini, Noah Goldstein and Vladas Griskevicius ([Schultz et al., 2007](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/schultz_et_al._2007_-_power_of_social_norms.pdf)). The researchers read meters, then hung handwritten notes on doors giving each household's daily use next to the neighborhood average.
 
